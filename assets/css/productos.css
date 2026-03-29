@@ -1,0 +1,493 @@
+/* ============================================================
+   assets/css/productos.css  —  Estado Mental Graff Shop
+   Compartido por productos.php y promociones.php
+============================================================ */
+
+/* ── PAGE HERO ─────────────────────────────────────────── */
+.page-hero {
+    min-height: 60vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.page-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: var(--hero-bg-image);
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.35);
+    transform: scale(1.05);
+    transition: transform 8s ease-out;
+}
+
+.page-hero:hover .page-hero-bg { transform: scale(1.0); }
+
+.page-hero-noise {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+}
+
+.page-hero-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(10,10,10,0.85) 40%, transparent 100%),
+                linear-gradient(to top, rgba(10,10,10,0.7) 0%, transparent 60%);
+}
+
+.page-hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 7rem 0 3.5rem;
+}
+
+.page-hero-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--spray-red);
+    margin-bottom: 0.5rem;
+}
+
+.page-hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    letter-spacing: 3px;
+    color: var(--tag-white);
+    line-height: 0.95;
+    margin-bottom: 0.8rem;
+}
+
+.page-hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 460px;
+    line-height: 1.7;
+}
+
+/* ── FILTROS ────────────────────────────────────────────── */
+.filter-bar {
+    background: var(--concrete);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+    position: sticky;
+    top: 62px;
+    z-index: 100;
+}
+
+.filter-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.4rem 1.1rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--spray-red);
+    border-color: var(--spray-red);
+    color: #fff;
+}
+
+.search-input {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.88rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--tag-white);
+    padding: 0.45rem 1rem 0.45rem 2.4rem;
+    border-radius: 2px;
+    outline: none;
+    width: 220px;
+    transition: border-color 0.2s, width 0.3s;
+}
+
+.search-input::placeholder { color: var(--muted); }
+.search-input:focus {
+    border-color: var(--spray-red);
+    width: 280px;
+}
+
+.search-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+.search-wrap i {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+/* ── GRID PRODUCTOS ─────────────────────────────────────── */
+.products-section {
+    background: var(--ink-black);
+    padding: 3.5rem 0 5rem;
+}
+
+.product-card {
+    background: var(--concrete);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(232,37,26,0.5);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+}
+
+.product-img-wrap {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+    background: #fff;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+}
+
+.stock-badge {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+}
+
+.stock-badge.in  { background: rgba(34,197,94,0.2);  border: 1px solid rgba(34,197,94,0.4);  color: #4ade80; }
+.stock-badge.low { background: rgba(245,196,0,0.15); border: 1px solid rgba(245,196,0,0.4);  color: var(--spray-yellow); }
+.stock-badge.out { background: rgba(232,37,26,0.15); border: 1px solid rgba(232,37,26,0.4);  color: var(--spray-red); }
+
+.discount-ribbon {
+    position: absolute;
+    top: 0.6rem;
+    left: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    background: var(--spray-red);
+    color: #fff;
+    padding: 0.1rem 0.7rem 0.1rem 0.5rem;
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+
+.product-body {
+    padding: 1.1rem 1.2rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-category {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--spray-red);
+    margin-bottom: 0.25rem;
+}
+
+.product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--tag-white);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+}
+
+.product-desc-short {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+    flex: 1;
+    margin-bottom: 0.8rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+    gap: 0.5rem;
+}
+
+.product-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--spray-yellow);
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+.price-original {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-bottom: 0.1rem;
+}
+
+.btn-detail {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--tag-white);
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.85rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.btn-detail:hover {
+    border-color: var(--tag-white);
+    background: rgba(255,255,255,0.06);
+}
+
+.btn-cart {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: var(--spray-red);
+    color: #fff;
+    border: none;
+    padding: 0.4rem 0.85rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.btn-cart:hover   { background: #c41a10; transform: translateY(-1px); }
+.btn-cart:active  { transform: scale(0.97); }
+.btn-cart.added   { background: #16a34a !important; }
+
+.btn-cart.disabled,
+.btn-cart:disabled { background: #555; cursor: not-allowed; transform: none; }
+
+/* ── MODAL DETALLE ──────────────────────────────────────── */
+.modal-content {
+    background: var(--concrete);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--tag-white);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 1.5rem;
+}
+
+.modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--tag-white);
+}
+
+.btn-close {
+    filter: invert(1) grayscale(1);
+    opacity: 0.6;
+}
+
+.modal-img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.modal-cat {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--spray-red);
+    margin-bottom: 0.3rem;
+}
+
+.modal-price-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--spray-yellow);
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.modal-desc {
+    font-size: 0.9rem;
+    color: rgba(240,237,232,0.7);
+    line-height: 1.7;
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.qty-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--tag-white);
+    width: 34px;
+    height: 34px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    line-height: 1;
+}
+
+.qty-btn:hover { background: var(--spray-red); border-color: var(--spray-red); }
+
+.qty-input {
+    background: transparent;
+    border: none;
+    color: var(--tag-white);
+    text-align: center;
+    width: 44px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    outline: none;
+}
+
+.qty-display {
+    min-width: 36px;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tag-white);
+    padding: 0 0.3rem;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border);
+}
+
+/* ── TOAST / NOTIFICACIÓN ───────────────────────────────── */
+.cart-toast {
+    position: fixed;
+    bottom: 5rem;
+    right: 1.5rem;
+    z-index: 9999;
+    background: var(--concrete);
+    border: 1px solid var(--spray-red);
+    border-radius: 2px;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--tag-white);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    transform: translateX(120%);
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    pointer-events: none;
+}
+
+.cart-toast.show    { transform: translateX(0); }
+.cart-toast i       { color: var(--spray-red); font-size: 1.1rem; }
+
+/* ── CARRITO FLOTANTE (badge header) ─────────────────────── */
+.cart-count-badge {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    background: var(--spray-red);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+/* ── SIN RESULTADOS ─────────────────────────────────────── */
+.no-results {
+    text-align: center;
+    padding: 4rem 0;
+    color: var(--muted);
+}
+
+.no-results i {
+    font-size: 3rem;
+    color: var(--border);
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.no-results p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
