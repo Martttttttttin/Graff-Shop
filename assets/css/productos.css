@@ -410,6 +410,13 @@
     font-size: 1rem;
     font-weight: 700;
     outline: none;
+    -moz-appearance: textfield;
+}
+
+.qty-input::-webkit-inner-spin-button,
+.qty-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 .qty-display {

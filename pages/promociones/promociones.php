@@ -74,10 +74,11 @@ $current_page = "promociones";
             igual que la pintura fresca.
         </p>
         <nav class="mt-3" aria-label="breadcrumb">
-            <ol class="breadcrumb mb-0" style="background:transparent; padding:0;">
-                <li class="breadcrumb-item">
-                    <a href="../../index.php" style="color:var(--muted); font-size:.8rem;">Inicio</a>
+            <ol class="breadcrumb mb-0" style="background:transparent; padding:0; display:flex; align-items:center; gap:0.3rem;">
+                <li class="breadcrumb-item" style="font-size:.8rem;">
+                    <a href="../../pages/index.php" style="color:var(--muted);">Inicio</a>
                 </li>
+                <li class="breadcrumb-item" style="font-size:.8rem; color:var(--muted);">/</li>
                 <li class="breadcrumb-item active" style="color:var(--spray-red); font-size:.8rem;">
                     Ofertas
                 </li>
@@ -119,7 +120,7 @@ $current_page = "promociones";
             <?php echo count($promociones); ?> oferta<?php echo count($promociones) !== 1 ? 's' : ''; ?> disponible<?php echo count($promociones) !== 1 ? 's' : ''; ?>
         </p>
 
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
             <?php foreach ($promociones as $pr):
                 $dias   = diasRestantes($pr['fecha_fin']);
                 $stock  = (int)$pr['stock'];

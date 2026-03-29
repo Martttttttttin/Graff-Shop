@@ -71,10 +71,11 @@ $current_page  = "productos";
         </p>
         <!-- Breadcrumb -->
         <nav class="mt-3" aria-label="breadcrumb">
-            <ol class="breadcrumb mb-0" style="background:transparent; padding:0;">
-                <li class="breadcrumb-item">
-                    <a href="../../index.php" style="color:var(--muted); font-size:.8rem;">Inicio</a>
+            <ol class="breadcrumb mb-0" style="background:transparent; padding:0; display:flex; align-items:center; gap:0.3rem;">
+                <li class="breadcrumb-item" style="font-size:.8rem;">
+                    <a href="../../pages/index.php" style="color:var(--muted);">Inicio</a>
                 </li>
+                <li class="breadcrumb-item" style="font-size:.8rem; color:var(--muted);">/</li>
                 <li class="breadcrumb-item active" style="color:var(--spray-red); font-size:.8rem;">
                     Productos
                 </li>
@@ -120,69 +121,8 @@ $current_page  = "productos";
             producto<?php echo count($productos) !== 1 ? 's' : ''; ?> encontrado<?php echo count($productos) !== 1 ? 's' : ''; ?>
         </p>
 
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4" id="productGrid">
-            <?php foreach ($productos as $p):
-                $stock = (int)$p['stock'];
-                if ($stock <= 0)           { $stock_class = 'out'; $stock_label = 'Sin stock'; }
-                elseif ($stock <= 10)      { $stock_class = 'low'; $stock_label = "Últimas $stock"; }
-                else                       { $stock_class = 'in';  $stock_label = 'Disponible'; }
-
-                $desc_short = mb_strlen($p['descripcion']) > 80
-                    ? mb_substr($p['descripcion'], 0, 80) . '...'
-                    : $p['descripcion'];
-
-                // Escapar para data-attributes JSON
-                $data = htmlspecialchars(json_encode([
-                    'id'          => $p['id'],
-                    'nombre'      => $p['nombre'],
-                    'categoria'   => $p['categoria'],
-                    'precio'      => $p['precio'],
-                    'imagen'      => $p['imagen'],
-                    'descripcion' => $p['descripcion'],
-                    'stock'       => $stock,
-                ], JSON_UNESCAPED_UNICODE), ENT_QUOTES);
-            ?>
-            <div class="col product-item"
-                 data-nombre="<?php echo strtolower(htmlspecialchars($p['nombre'])); ?>"
-                 data-cat="<?php echo $p['id_categoria']; ?>">
-                <div class="product-card">
-                    <div class="product-img-wrap">
-                        <img src="<?php echo htmlspecialchars($p['imagen']); ?>"
-                             alt="<?php echo htmlspecialchars($p['nombre']); ?>"
-                             loading="lazy">
-                        <span class="stock-badge <?php echo $stock_class; ?>">
-                            <?php echo $stock_label; ?>
-                        </span>
-                    </div>
-                    <div class="product-body">
-                        <p class="product-category"><?php echo htmlspecialchars($p['categoria']); ?></p>
-                        <p class="product-name"><?php echo htmlspecialchars($p['nombre']); ?></p>
-                        <p class="product-desc-short"><?php echo htmlspecialchars($desc_short); ?></p>
-                        <div class="product-footer">
-                            <div>
-                                <p class="product-price">S/ <?php echo number_format($p['precio'], 2); ?></p>
-                            </div>
-                            <div class="d-flex gap-2">
-                                <button class="btn-detail"
-                                        onclick="abrirDetalle(<?php echo $data; ?>)">
-                                    <i class="bi bi-eye me-1"></i>Detalles
-                                </button>
-                                <button class="btn-cart <?php echo $stock <= 0 ? 'disabled' : ''; ?>"
-                                        <?php echo $stock <= 0 ? 'disabled' : ''; ?>
-                                        onclick="agregarCarrito(this,
-                                            <?php echo $p['id']; ?>,
-                                            <?php echo htmlspecialchars(json_encode($p['nombre'], JSON_UNESCAPED_UNICODE)); ?>,
-                                            <?php echo $p['precio']; ?>,
-                                            <?php echo htmlspecialchars(json_encode($p['imagen'])); ?>)">
-                                    <i class="bi bi-bag-plus"></i>
-                                    <?php echo $stock <= 0 ? 'Sin stock' : 'Comprar'; ?>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <?php endforeach; ?>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="productGrid">
+            <?php include '../../include/partials/productos-card.php'; ?>
         </div>
 
         <!-- Sin resultados -->

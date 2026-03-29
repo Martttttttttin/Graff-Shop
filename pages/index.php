@@ -217,37 +217,17 @@ $current_page = "inicio";
         </div>
 
         <?php
-        $products = [
-            ['img' => '../assets/img/productos/1m.jpg', 'cat' => 'Aerosoles', 'name' => 'Montana Black 400ml', 'price' => 'S/ 25.00'],
-            ['img' => '../assets/img/productos/2m.jpg', 'cat' => 'Caps',      'name' => 'Pack Caps Variados',   'price' => 'S/ 18.00'],
-            ['img' => '../assets/img/productos/3m.jpg', 'cat' => 'Markers',   'name' => 'Marker Uni Posca',      'price' => 'S/ 35.00'],
-            ['img' => '../assets/img/productos/6m.jpg', 'cat' => 'Aerosoles', 'name' => 'Spray Molotow 600ml',  'price' => 'S/ 32.00'],
-            ['img' => '../assets/img/productos/7m.jpg', 'cat' => 'Bocetos',   'name' => 'Sketchbook A4 Pro',    'price' => 'S/ 22.00'],
-            ['img' => '../assets/img/productos/8m.png', 'cat' => 'Accesorios','name' => 'Guantes Nitrilo x10',  'price' => 'S/ 12.00'],
+        $productos = [
+            ['imagen' => '../assets/img/productos/1m.jpg', 'cat' => 'Aerosoles', 'nombre' => 'Montana Black 400ml', 'precio' => 25.00],
+            ['imagen' => '../assets/img/productos/2m.jpg', 'cat' => 'Caps',      'nombre' => 'Pack Caps Variados',   'precio' => 18.00],
+            ['imagen' => '../assets/img/productos/3m.jpg', 'cat' => 'Markers',   'nombre' => 'Marker Uni Posca',      'precio' => 35.00],
+            ['imagen' => '../assets/img/productos/6m.jpg', 'cat' => 'Aerosoles', 'nombre' => 'Spray Molotow 600ml',  'precio' => 32.00],
+            ['imagen' => '../assets/img/productos/7m.jpg', 'cat' => 'Bocetos',   'nombre' => 'Sketchbook A4 Pro',    'precio' => 22.00],
+            ['imagen' => '../assets/img/productos/8m.png', 'cat' => 'Accesorios','nombre' => 'Guantes Nitrilo x10',  'precio' => 12.00],
         ];
+        $cols = 'row-cols-1 row-cols-sm-2 row-cols-lg-3';
+        include '../include/partials/productos-grid.php';
         ?>
-
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
-            <?php foreach ($products as $p): ?>
-            <div class="col">
-                <div class="product-card h-100">
-                    <div class="product-img-wrap">
-                        <img src="<?php echo $p['img']; ?>" alt="<?php echo $p['name']; ?>">
-                    </div>
-                    <div class="product-body">
-                        <p class="product-category"><?php echo $p['cat']; ?></p>
-                        <p class="product-name"><?php echo $p['name']; ?></p>
-                        <div class="product-footer">
-                            <span class="product-price"><?php echo $p['price']; ?></span>
-                            <a href="productos/productos.php" class="btn-product">
-                                Ver más
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <?php endforeach; ?>
-        </div>
     </div>
 </section>
 
