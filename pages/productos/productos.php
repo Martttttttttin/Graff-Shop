@@ -36,7 +36,7 @@ $cant_carrito = !empty($_SESSION['carrito'])
     : 0;
 
 $page_title    = "Productos — Estado Mental Graff Shop";
-$current_page  = "productos";
+$active_page  = "productos";
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -44,10 +44,10 @@ $current_page  = "productos";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $page_title; ?></title>
-    <link rel="shortcut icon" href="../../assets/img/index/muneco-de-vudu.png">
+    <link rel="shortcut icon" href="../../assets/img/index/muneco-de-vudu.webp">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/base.css">
     <link rel="stylesheet" href="../../assets/css/index.css">
     <link rel="stylesheet" href="../../assets/css/productos.css">
@@ -57,7 +57,7 @@ $current_page  = "productos";
 <?php include '../../include/header.php'; ?>
 
 <!-- ── PAGE HERO ─────────────────────────────────────── -->
-<?php $hero_img = $base_path . 'assets/img/index/' . ['lgmedia04-graffiti-6907864.jpg','epartocle-graffiti-4209876.jpg','engin_akyurt-graffiti-3045445.jpg','jirikraus-graffiti-4902309.jpg'][array_rand(['lgmedia04-graffiti-6907864.jpg','epartocle-graffiti-4209876.jpg','engin_akyurt-graffiti-3045445.jpg','jirikraus-graffiti-4902309.jpg'])]; ?>
+<?php $hero_img = $base_path . 'assets/img/index/' . ['lgmedia04-graffiti-6907864.webp','epartocle-graffiti-4209876.webp','engin_akyurt-graffiti-3045445.webp','jirikraus-graffiti-4902309.webp'][array_rand(['lgmedia04-graffiti-6907864.webp','epartocle-graffiti-4209876.webp','engin_akyurt-graffiti-3045445.webp','jirikraus-graffiti-4902309.webp'])]; ?>
 <section class="page-hero" style="--hero-bg-image: url('<?php echo $hero_img; ?>');">
     <div class="page-hero-bg"></div>
     <div class="page-hero-noise"></div>
@@ -73,7 +73,7 @@ $current_page  = "productos";
         <nav class="mt-3" aria-label="breadcrumb">
             <ol class="breadcrumb mb-0" style="background:transparent; padding:0; display:flex; align-items:center; gap:0.3rem;">
                 <li class="breadcrumb-item" style="font-size:.8rem;">
-                    <a href="../../pages/index.php" style="color:var(--muted);">Inicio</a>
+                    <a href="../../index.php" style="color:var(--muted);">Inicio</a>
                 </li>
                 <li class="breadcrumb-item" style="font-size:.8rem; color:var(--muted);">/</li>
                 <li class="breadcrumb-item active" style="color:var(--spray-red); font-size:.8rem;">

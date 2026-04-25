@@ -23,10 +23,3 @@ const observer = new IntersectionObserver(entries => {
 
 sections.forEach(s => observer.observe(s));
 
-// Header opaco al hacer scroll
-const header = document.querySelector('.site-header');
-window.addEventListener('scroll', () => {
-    header.style.background = window.scrollY > 60
-        ? 'rgba(10,10,10,0.98)'
-        : 'rgba(10,10,10,0.92)';
-});

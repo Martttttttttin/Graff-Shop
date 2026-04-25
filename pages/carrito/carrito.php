@@ -8,7 +8,7 @@ $subtotal = array_reduce($items, fn($c, $i) => $c + ($i['precio'] * $i['cantidad
 $cant_total = array_sum(array_column($items, 'cantidad'));
 
 $page_title   = "Carrito — Estado Mental Graff Shop";
-$current_page = "carrito";
+$active_page = "carrito";
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -16,10 +16,10 @@ $current_page = "carrito";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $page_title; ?></title>
-    <link rel="shortcut icon" href="../../assets/img/index/muneco-de-vudu.png">
+    <link rel="shortcut icon" href="../../assets/img/index/muneco-de-vudu.webp">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/base.css">
     <link rel="stylesheet" href="../../assets/css/index.css">
     <link rel="stylesheet" href="../../assets/css/productos.css">
@@ -30,7 +30,7 @@ $current_page = "carrito";
 <?php include '../../include/header.php'; ?>
 
 <!-- Hero -->
-<?php $hero_img = $base_path . 'assets/img/index/' . ['jirikraus-graffiti-4902309.jpg','engin_akyurt-graffiti-3045445.jpg','chrisboardoo-los-angeles-4906300.jpg','lgmedia04-graffiti-6907864.jpg'][array_rand(['jirikraus-graffiti-4902309.jpg','engin_akyurt-graffiti-3045445.jpg','chrisboardoo-los-angeles-4906300.jpg','lgmedia04-graffiti-6907864.jpg'])]; ?>
+<?php $hero_img = $base_path . 'assets/img/index/' . ['jirikraus-graffiti-4902309.webp','engin_akyurt-graffiti-3045445.webp','chrisboardoo-los-angeles-4906300.webp','lgmedia04-graffiti-6907864.webp'][array_rand(['jirikraus-graffiti-4902309.webp','engin_akyurt-graffiti-3045445.webp','chrisboardoo-los-angeles-4906300.webp','lgmedia04-graffiti-6907864.webp'])]; ?>
 <section class="page-hero" style="--hero-bg-image: url('<?php echo $hero_img; ?>');">
     <div class="page-hero-bg"></div>
     <div class="page-hero-noise"></div>
@@ -41,7 +41,7 @@ $current_page = "carrito";
         <nav class="mt-3" aria-label="breadcrumb">
             <ol class="breadcrumb mb-0" style="background:transparent; padding:0; display:flex; align-items:center; gap:0.3rem;">
                 <li class="breadcrumb-item" style="font-size:.8rem;">
-                    <a href="../../pages/index.php" style="color:var(--muted);">Inicio</a>
+                    <a href="../../index.php" style="color:var(--muted);">Inicio</a>
                 </li>
                 <li class="breadcrumb-item" style="font-size:.8rem; color:var(--muted);">/</li>
                 <li class="breadcrumb-item active" style="color:var(--spray-red); font-size:.8rem;">

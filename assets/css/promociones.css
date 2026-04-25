@@ -1,17 +1,17 @@
 /* ============================================================
-   assets/css/promociones.css  —  Estilos extra para ofertas
-============================================================ */
+    assets/css/promociones.css  —  Estilos extra para ofertas
+ ============================================================ */
 
 /* ── HERO PROMO ─────────────────────────────────────────── */
 .promo-hero {
-    background: linear-gradient(135deg, var(--concrete) 60%, rgba(232,37,26,0.08) 100%);
+    background: linear-gradient(135deg, var(--ink-black) 60%, rgba(245,245,245,0.08) 100%);
 }
 
 /* ── BARRA DE URGENCIA ──────────────────────────────────── */
 .urgency-bar {
-    background: var(--spray-red);
+    background: var(--smoke-white);
     padding: 0.55rem 0;
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 0.88rem;
     font-weight: 600;
     letter-spacing: 1px;
@@ -38,7 +38,7 @@
 }
 
 .promo-card:hover {
-    border-color: var(--spray-red) !important;
+    border-color: var(--smoke-white) !important;
 }
 
 /* ── TITULO PROMO (reemplaza desc_short) ────────────────── */
@@ -52,7 +52,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 1px;
@@ -65,7 +65,7 @@
 }
 
 .promo-countdown.urgente {
-    color: var(--spray-red);
+    color: var(--smoke-white);
     border-color: rgba(232,37,26,0.4);
     background: rgba(232,37,26,0.08);
     animation: flashCountdown 1.2s ease-in-out infinite;

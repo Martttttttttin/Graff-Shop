@@ -5,7 +5,7 @@
     border-bottom: 1px solid var(--border);
 }
 .cart-table th {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 2px;
@@ -26,21 +26,21 @@
     border: 1px solid var(--border);
 }
 .cart-item-name {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 1rem;
     font-weight: 700;
-    color: var(--tag-white);
+    color: var(--smoke-white);
 }
 .cart-item-price {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Instrument Serif', serif;
     font-size: 1.2rem;
     color: var(--spray-yellow);
     letter-spacing: 1px;
 }
 .cart-item-subtotal {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Instrument Serif', serif;
     font-size: 1.3rem;
-    color: var(--tag-white);
+    color: var(--smoke-white);
     letter-spacing: 1px;
 }
 .btn-remove {
@@ -57,10 +57,10 @@
     transition: all 0.2s;
     font-size: 0.85rem;
 }
-.btn-remove:hover { border-color: var(--spray-red); color: var(--spray-red); }
+.btn-remove:hover { border-color: var(--smoke-white); color: var(--smoke-white); }
 
 .cart-summary {
-    background: var(--concrete);
+    background: var(--ink-black);
     border: 1px solid var(--border);
     border-radius: 2px;
     padding: 1.8rem;
@@ -68,10 +68,10 @@
     top: 80px;
 }
 .summary-title {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Instrument Serif', serif;
     font-size: 1.6rem;
     letter-spacing: 2px;
-    color: var(--tag-white);
+    color: var(--smoke-white);
     margin-bottom: 1.2rem;
 }
 .summary-row {
@@ -89,27 +89,27 @@
     padding-top: 0.8rem;
 }
 .summary-row.total span:first-child {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--tag-white);
+    color: var(--smoke-white);
 }
 .summary-total-price {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Instrument Serif', serif;
     font-size: 2.2rem;
     color: var(--spray-yellow);
     letter-spacing: 2px;
 }
 .btn-checkout {
     width: 100%;
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 1rem;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-    background: var(--spray-red);
+    background: var(--smoke-white);
     color: #fff;
     border: none;
     padding: 0.9rem;
@@ -126,7 +126,7 @@
 
 .btn-clear {
     width: 100%;
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 1px;
@@ -140,7 +140,7 @@
     transition: all 0.2s;
     margin-top: 0.6rem;
 }
-.btn-clear:hover { border-color: var(--spray-red); color: var(--spray-red); }
+.btn-clear:hover { border-color: var(--smoke-white); color: var(--smoke-white); }
 
 .empty-cart {
     text-align: center;
@@ -149,7 +149,7 @@
 }
 .empty-cart i { font-size: 4rem; color: rgba(255,255,255,0.06); display: block; margin-bottom: 1rem; }
 .empty-cart h3 {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Instrument Serif', serif;
     font-size: 2rem;
     letter-spacing: 2px;
     color: rgba(240,237,232,0.3);

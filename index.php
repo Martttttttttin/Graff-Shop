@@ -1,6 +1,6 @@
 <?php
 $page_title = "Estado Mental Graff Shop";
-$current_page = "inicio";
+$active_page = "inicio";
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -13,11 +13,12 @@ $current_page = "inicio";
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+    
 
-    <link href="../assets/css/base.css" rel="stylesheet">
-    <link href="../assets/css/index.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link href="assets/css/base.css" rel="stylesheet">
+    <link href="assets/css/index.css" rel="stylesheet">
 
 </head>
 
@@ -26,7 +27,7 @@ $current_page = "inicio";
 <!-- ═══════════════════════════════════════════════════════
      HEADER
 ════════════════════════════════════════════════════════ -->
-<?php include '../include/header.php'; ?>
+<?php include 'include/header.php'; ?>
 
 
 <!-- ═══════════════════════════════════════════════════════
@@ -51,7 +52,7 @@ $current_page = "inicio";
                     urbana para artistas que no piden permiso.
                 </p>
                 <div class="d-flex flex-wrap gap-3">
-                    <a href="productos/productos.php" class="btn-hero-primary">
+                    <a href="pages/productos/productos.php" class="btn-hero-primary">
                         Ver Productos <i class="bi bi-arrow-right ms-1"></i>
                     </a>
                     <a href="#galeria" class="btn-hero-outline">
@@ -99,14 +100,13 @@ $current_page = "inicio";
 ════════════════════════════════════════════════════════ -->
 <section id="about">
     <div class="container">
-        <div class="row align-items-center g-5">
+        <div class="row align-items-start g-4">
 
             <!-- Imágenes -->
             <div class="col-lg-5">
                 <div class="about-img-grid">
-                    <img src="../assets/img/index/estado mental 1.png" alt="Estado Mental">
-                    <img src="../assets/img/index/Adek.jpeg" alt="Adek Graffiti">
-                    <img src="../assets/img/index/3333.jpg">
+                    <img src="assets/img/index/Adek.webp" alt="Adek Graffiti">
+                    <img src="assets/img/index/3333.webp">
                 </div>
             </div>
 
@@ -175,12 +175,12 @@ $current_page = "inicio";
         <div class="gallery-grid">
             <?php
             $gallery_images = [
-                ['src' => '../assets/img/index/lgmedia04-graffiti-6907864.jpg', 'alt' => 'Graffiti urbano', 'author' => 'lgmedia'],
-                ['src' => '../assets/img/index/escarabay-amsterdam-2356536.jpg', 'alt' => 'Amsterdam Street Art', 'author' => 'escarabay'],
-                ['src' => '../assets/img/index/chrisboardoo-los-angeles-4906300.jpg', 'alt' => 'Los Angeles Graffiti', 'author' => 'chrisboardoo'],
-                ['src' => '../assets/img/index/engin_akyurt-graffiti-3045445.jpg', 'alt' => 'Graffiti abstracto', 'author' => 'engin_akyurt'],
-                ['src' => '../assets/img/index/epartocle-graffiti-4209876.jpg',  'alt' => 'Arte urbano', 'author' => 'epartocle'],
-                ['src' => '../assets/img/index/jirikraus-graffiti-4902309.jpg', 'alt' => 'Mural colorido', 'author' => 'jirikraus'],
+                ['src' => 'assets/img/index/lgmedia04-graffiti-6907864.webp', 'alt' => 'Graffiti urbano', 'author' => 'lgmedia'],
+                ['src' => 'assets/img/index/escarabay-amsterdam-2356536.webp', 'alt' => 'Amsterdam Street Art', 'author' => 'escarabay'],
+                ['src' => 'assets/img/index/chrisboardoo-los-angeles-4906300.webp', 'alt' => 'Los Angeles Graffiti', 'author' => 'chrisboardoo'],
+                ['src' => 'assets/img/index/engin_akyurt-graffiti-3045445.webp', 'alt' => 'Graffiti abstracto', 'author' => 'engin_akyurt'],
+                ['src' => 'assets/img/index/epartocle-graffiti-4209876.webp',  'alt' => 'Arte urbano', 'author' => 'epartocle'],
+                ['src' => 'assets/img/index/jirikraus-graffiti-4902309.webp', 'alt' => 'Mural colorido', 'author' => 'jirikraus'],
             ];
             foreach ($gallery_images as $img):
             ?>
@@ -210,7 +210,7 @@ $current_page = "inicio";
                 <h2 class="section-title">Productos<br>Destacados</h2>
             </div>
             <div class="col-lg-5 text-lg-end">
-                <a href="productos/productos.php" class="btn-hero-outline">
+                <a href="pages/productos/productos.php" class="btn-hero-outline">
                     Ver todo el catálogo <i class="bi bi-arrow-right ms-1"></i>
                 </a>
             </div>
@@ -218,15 +218,16 @@ $current_page = "inicio";
 
         <?php
         $productos = [
-            ['imagen' => '../assets/img/productos/1m.jpg', 'cat' => 'Aerosoles', 'nombre' => 'Montana Black 400ml', 'precio' => 25.00],
-            ['imagen' => '../assets/img/productos/2m.jpg', 'cat' => 'Caps',      'nombre' => 'Pack Caps Variados',   'precio' => 18.00],
-            ['imagen' => '../assets/img/productos/3m.jpg', 'cat' => 'Markers',   'nombre' => 'Marker Uni Posca',      'precio' => 35.00],
-            ['imagen' => '../assets/img/productos/6m.jpg', 'cat' => 'Aerosoles', 'nombre' => 'Spray Molotow 600ml',  'precio' => 32.00],
-            ['imagen' => '../assets/img/productos/7m.jpg', 'cat' => 'Bocetos',   'nombre' => 'Sketchbook A4 Pro',    'precio' => 22.00],
-            ['imagen' => '../assets/img/productos/8m.png', 'cat' => 'Accesorios','nombre' => 'Guantes Nitrilo x10',  'precio' => 12.00],
+            ['imagen' => 'assets/img/productos/1m.jpg', 'cat' => 'Aerosoles', 'nombre' => 'Montana Black 400ml', 'precio' => 25.00],
+            ['imagen' => 'assets/img/productos/2m.jpg', 'cat' => 'Caps',      'nombre' => 'Pack Caps Variados',   'precio' => 18.00],
+            ['imagen' => 'assets/img/productos/3m.jpg', 'cat' => 'Markers',   'nombre' => 'Marker Uni Posca',      'precio' => 35.00],
+            ['imagen' => 'assets/img/productos/6m.jpg', 'cat' => 'Aerosoles', 'nombre' => 'Spray Molotow 600ml',  'precio' => 32.00],
+            ['imagen' => 'assets/img/productos/7m.jpg', 'cat' => 'Bocetos',   'nombre' => 'Sketchbook A4 Pro',    'precio' => 22.00],
+            ['imagen' => 'assets/img/productos/8m.png', 'cat' => 'Accesorios','nombre' => 'Guantes Nitrilo x10',  'precio' => 12.00],
         ];
         $cols = 'row-cols-1 row-cols-sm-2 row-cols-lg-3';
-        include '../include/partials/productos-grid.php';
+        $link_href = 'pages/productos/productos.php';
+        include 'include/partials/productos-grid.php';
         ?>
     </div>
 </section>
@@ -243,7 +244,7 @@ $current_page = "inicio";
             Revisa nuestras promociones exclusivas y consigue tus materiales al mejor precio.
             El arte no espera.
         </p>
-        <a href="promociones/promociones.php" class="btn-hero-primary">
+            <a href="pages/promociones/promociones.php" class="btn-hero-primary">
             Ver Ofertas <i class="bi bi-lightning-charge-fill ms-1"></i>
         </a>
     </div>
@@ -253,10 +254,10 @@ $current_page = "inicio";
 <!-- ═══════════════════════════════════════════════════════
      FOOTER
 ════════════════════════════════════════════════════════ -->
-<?php include '../include/footer.php'; ?>
+<?php include 'include/footer.php'; ?>
 
 <script>
-const AJAX_URL = '../ajax/carrito_handler.php';
+const AJAX_URL = 'ajax/carrito_handler.php';
 function actualizarBadge(total) {
     const badge = document.getElementById('cartBadge');
     if (!badge) return;

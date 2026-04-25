@@ -31,8 +31,8 @@ $pages_path = $base_path . 'pages/';
                     <ul class="footer-links">
                         <li><a href="<?php echo $pages_path; ?>productos/productos.php">Todos los productos</a></li>
                         <li><a href="<?php echo $pages_path; ?>promociones/promociones.php">Ofertas</a></li>
-                        <li><a href="<?php echo $pages_path; ?>index.php#productos">Novedades</a></li>
-                        <li><a href="<?php echo $pages_path; ?>index.php#productos">Marcas</a></li>
+                        <li><a href="<?php echo $base_path; ?>index.php#productos">Novedades</a></li>
+                        <li><a href="<?php echo $base_path; ?>index.php#productos">Marcas</a></li>
                     </ul>
                 </div>
 
@@ -40,7 +40,7 @@ $pages_path = $base_path . 'pages/';
                 <div class="col-6 col-lg-2">
                     <p class="footer-heading">Información</p>
                     <ul class="footer-links">
-                        <li><a href="<?php echo $pages_path; ?>index.php#about">Nosotros</a></li>
+                        <li><a href="<?php echo $base_path; ?>index.php#about">Nosotros</a></li>
                         <li><a href="#">Envíos</a></li>
                         <li><a href="#">Devoluciones</a></li>
                         <li><a href="#">Contacto</a></li>
@@ -75,12 +75,9 @@ $pages_path = $base_path . 'pages/';
     </div>
 
     <div class="footer-bottom">
-        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="container text-center">
             <span>
                 &copy; <?php echo date('Y'); ?> Estado Mental Graff Shop. Todos los derechos reservados.
-            </span>
-            <span>
-                Hecho con <i class="bi bi-heart-fill text-danger"></i> para la cultura urbana
             </span>
         </div>
     </div>

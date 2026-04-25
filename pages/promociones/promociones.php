@@ -39,7 +39,7 @@ $cant_carrito = !empty($_SESSION['carrito'])
     : 0;
 
 $page_title   = "Ofertas — Estado Mental Graff Shop";
-$current_page = "promociones";
+$active_page = "promociones";
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -47,10 +47,10 @@ $current_page = "promociones";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $page_title; ?></title>
-    <link rel="shortcut icon" href="../../assets/img/index/muneco-de-vudu.png">
+    <link rel="shortcut icon" href="../../assets/img/index/muneco-de-vudu.webp">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/base.css">
     <link rel="stylesheet" href="../../assets/css/index.css">
     <link rel="stylesheet" href="../../assets/css/productos.css">
@@ -58,10 +58,15 @@ $current_page = "promociones";
 </head>
 <body>
 
+<?php
+$script_dir = dirname($_SERVER['SCRIPT_NAME']);
+$depth = substr_count($script_dir, '/') - 1;
+$base_path = str_repeat('../', max(0, $depth));
+?>
 <?php include '../../include/header.php'; ?>
 
 <!-- ── PAGE HERO ─────────────────────────────────────── -->
-<?php $hero_img = $base_path . 'assets/img/index/' . ['escarabay-amsterdam-2356536.jpg','chrisboardoo-los-angeles-4906300.jpg','samueles-graffiti-1036875.jpg','epartocle-graffiti-4209876.jpg'][array_rand(['escarabay-amsterdam-2356536.jpg','chrisboardoo-los-angeles-4906300.jpg','samueles-graffiti-1036875.jpg','epartocle-graffiti-4209876.jpg'])]; ?>
+<?php $hero_img = $base_path . 'assets/img/index/' . ['escarabay-amsterdam-2356536.webp','chrisboardoo-los-angeles-4906300.webp','samueles-graffiti-1036875.webp','epartocle-graffiti-4209876.webp'][array_rand(['escarabay-amsterdam-2356536.webp','chrisboardoo-los-angeles-4906300.webp','samueles-graffiti-1036875.webp','epartocle-graffiti-4209876.webp'])]; ?>
 <section class="page-hero" style="--hero-bg-image: url('<?php echo $hero_img; ?>');">
     <div class="page-hero-bg"></div>
     <div class="page-hero-noise"></div>
@@ -76,7 +81,7 @@ $current_page = "promociones";
         <nav class="mt-3" aria-label="breadcrumb">
             <ol class="breadcrumb mb-0" style="background:transparent; padding:0; display:flex; align-items:center; gap:0.3rem;">
                 <li class="breadcrumb-item" style="font-size:.8rem;">
-                    <a href="../../pages/index.php" style="color:var(--muted);">Inicio</a>
+                    <a href="../../index.php" style="color:var(--muted);">Inicio</a>
                 </li>
                 <li class="breadcrumb-item" style="font-size:.8rem; color:var(--muted);">/</li>
                 <li class="breadcrumb-item active" style="color:var(--spray-red); font-size:.8rem;">
@@ -106,14 +111,13 @@ $current_page = "promociones";
     <div class="container">
 
         <?php if (empty($promociones)): ?>
-        <div class="no-results">
-            <i class="bi bi-tag-fill"></i>
-            <p>No hay promociones activas en este momento.</p>
-            <a href="../productos/productos.php" class="btn-hero-outline mt-3 d-inline-block"
-               style="font-family:'Barlow Condensed'; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:.7rem 1.8rem; border:1px solid rgba(255,255,255,.3); color:var(--tag-white); text-decoration:none; border-radius:2px;">
-                Ver todos los productos
-            </a>
-        </div>
+            <div class="no-results">
+                <i class="bi bi-tag-fill"></i>
+                <p>No hay promociones activas en este momento.</p>
+                <a href="../productos/productos.php" class="btn-hero-primary mt-3 d-inline-block">
+                    Ver todos los productos
+                </a>
+            </div>
         <?php else: ?>
 
         <p class="mb-4" style="color:var(--muted); font-size:.85rem;">
