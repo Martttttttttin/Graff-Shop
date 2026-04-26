@@ -50,7 +50,8 @@ $active_page = "promociones";
     <link rel="shortcut icon" href="../../assets/img/index/muneco-de-vudu.webp">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <!-- Fontshare Satoshi -->
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/base.css">
     <link rel="stylesheet" href="../../assets/css/index.css">
     <link rel="stylesheet" href="../../assets/css/productos.css">
@@ -83,8 +84,7 @@ $base_path = str_repeat('../', max(0, $depth));
                 <li class="breadcrumb-item" style="font-size:.8rem;">
                     <a href="../../index.php" style="color:var(--muted);">Inicio</a>
                 </li>
-                <li class="breadcrumb-item" style="font-size:.8rem; color:var(--muted);">/</li>
-                <li class="breadcrumb-item active" style="color:var(--spray-red); font-size:.8rem;">
+                <li class="breadcrumb-item active" style="color:var(--accent); font-size:.8rem;">
                     Ofertas
                 </li>
             </ol>
@@ -260,7 +260,7 @@ $base_path = str_repeat('../', max(0, $depth));
 
                         <!-- Cantidad -->
                         <div class="d-flex align-items-center gap-3 mb-4">
-                            <span style="font-family:'Barlow Condensed'; font-size:.8rem; letter-spacing:1px; text-transform:uppercase; color:var(--muted);">Cantidad</span>
+                            <span style="font-family:'Satoshi'; font-size:.8rem; letter-spacing:1px; text-transform:uppercase; color:var(--muted);">Cantidad</span>
                             <div class="qty-control">
                                 <button class="qty-btn" onclick="changeQtyPromo(-1)">−</button>
                                 <input type="number" id="mp_qty" class="qty-input" value="1" min="1" max="99">
@@ -284,6 +284,30 @@ $base_path = str_repeat('../', max(0, $depth));
 <div class="cart-toast" id="cartToast">
     <i class="bi bi-check-circle-fill"></i>
     <span id="toastMsg">¡Agregado al carrito!</span>
+</div>
+
+<!-- Floating Cart Button -->
+<button class="floating-cart-btn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+    <i class="bi bi-cart3"></i>
+    <span class="floating-cart-badge" id="cartBadge" style="display:none;">0</span>
+</button>
+
+<!-- Cart Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Tu Carrito</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body" id="cartItemsContainer">
+        <p class="text-muted text-center py-5" id="cartEmptyMsg">Tu carrito está vacío</p>
+    </div>
+    <div class="offcanvas-footer" id="cartFooter" style="display:none;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold">Total</span>
+            <span class="fw-bold" id="cartTotal">S/ 0.00</span>
+        </div>
+        <a href="../carrito/carrito.php" class="btn btn-dark w-100">Ver Carrito Completo</a>
+    </div>
 </div>
 
 <?php include '../../include/footer.php'; ?>

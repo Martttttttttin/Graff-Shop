@@ -76,6 +76,18 @@
     50%       { opacity: 0.65; }
 }
 
+/* ── NO RESULTS ──────────────────────────────────────────── */
+.no-results i {
+    font-size: 4rem;
+    color: var(--ink-black);
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.no-results p {
+    color: var(--ink-black);
+}
+
 /* ── PRECIO EN MODAL ────────────────────────────────────── */
 .promo-price-block {
     display: flex;

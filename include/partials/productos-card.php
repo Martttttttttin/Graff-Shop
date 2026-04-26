@@ -30,12 +30,8 @@
                 <?php echo $stock_label; ?>
             </span>
         </div>
-        <div class="product-body">
-            <p class="product-category"><?php echo htmlspecialchars($p['categoria'] ?? $p['cat'] ?? ''); ?></p>
-            <p class="product-name"><?php echo htmlspecialchars($p['nombre']); ?></p>
-            <?php if (!empty($desc_short)): ?>
-            <p class="product-desc-short"><?php echo htmlspecialchars($desc_short); ?></p>
-            <?php endif; ?>
+<div class="product-body">
+            <p class="product-desc-short"><?php echo htmlspecialchars($p['nombre']); ?></p>
             <div class="product-footer">
                 <div>
                     <p class="product-price">S/ <?php echo number_format($p['precio'], 2); ?></p>

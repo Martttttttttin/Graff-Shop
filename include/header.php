@@ -18,6 +18,10 @@ $pages_path = $base_path . 'pages/';
 
 <!-- Full Screen Menu -->
 <div class="menu-overlay" id="menuOverlay">
+    <div class="menu-logo-overlay">
+        <img src="<?php echo $assets_path; ?>img/index/EM-Negro.webp" alt="Estado Mental">
+    </div>
+    
     <button class="menu-close" onclick="toggleMenu()">
         <i class="bi bi-x-lg"></i>
     </button>
@@ -33,6 +37,7 @@ $pages_path = $base_path . 'pages/';
         <img src="<?php echo $assets_path; ?>img/index/logo.webp" alt="Estado Mental" class="menu-logo-img">
         <p class="menu-tagline">Arte Urbano · Cultura Callejera</p>
     </div>
+    <p class="menu-location">LIMA, PERÚ</p>
 </div>
 
 <script>
@@ -40,4 +45,15 @@ function toggleMenu() {
     document.getElementById('menuOverlay').classList.toggle('open');
     document.body.style.overflow = document.getElementById('menuOverlay').classList.contains('open') ? 'hidden' : '';
 }
+
+(function() {
+    const header = document.querySelector('.site-header');
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 50) {
+            header.classList.add('hide');
+        } else {
+            header.classList.remove('hide');
+        }
+    });
+})();
 </script>

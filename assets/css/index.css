@@ -35,7 +35,7 @@ body {
     background-image: url('../img/index/hreisho-graph-2655248.webp');
     background-size: cover;
     background-position: center;
-    filter: brightness(0.4);
+    filter: brightness(10);
 }
 
 #hero:hover .hero-bg { transform: scale(1.0); }
@@ -47,7 +47,7 @@ body {
 .hero-gradient {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, transparent 100%);
+    background: linear-gradient(to right, rgba(0,0,0,0.85) 0%, transparent 100%);
 }
 
 .hero-content {
@@ -78,40 +78,40 @@ body {
 }
 
 .hero-eyebrow {
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 4px;
     text-transform: uppercase;
-    color: var(--ink-black);
+    color: #f2dd6c;
     margin-bottom: 1rem;
 }
 
 .hero-title {
-    font-family: 'Instrument Serif', serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: clamp(3rem, 8vw, 6rem);
     line-height: 1;
     letter-spacing: 2px;
-    color: var(--ink-black);
+    color: #f0ede8;
     margin-bottom: 1.5rem;
 }
 
 .hero-title em {
     font-style: normal;
-    color: var(--accent);
+    color: #f2dd6c;
 }
 
 .hero-sub {
     font-size: 1.1rem;
     font-weight: 400;
-    color: var(--muted);
+    color: rgba(240, 237, 232, 0.70);
     max-width: 480px;
     line-height: 1.7;
     margin-bottom: 2rem;
 }
 
 .btn-hero-primary {
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-weight: 700;
     font-size: 0.9rem;
     letter-spacing: 2px;
@@ -125,6 +125,16 @@ body {
     display: inline-block;
 }
 
+@keyframes arrowMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(6px); }
+}
+
+.btn-hero-primary:hover .bi,
+.btn-hero-outline:hover .bi {
+    animation: arrowMove 0.3s forwards;
+}
+
 .btn-hero-primary:hover {
     background: var(--accent);
     border-color: var(--accent);
@@ -133,7 +143,7 @@ body {
 }
 
 .btn-hero-outline {
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-weight: 700;
     font-size: 0.9rem;
     letter-spacing: 2px;
@@ -154,30 +164,7 @@ body {
     transform: translateY(-2px);
 }
 
-.hero-stats {
-    display: flex;
-    gap: 2.5rem;
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
-}
 
-.stat-number {
-    font-family: 'Instrument Serif', serif;
-    font-size: 2rem;
-    color: var(--smoke-white);
-    letter-spacing: 1px;
-}
-
-.stat-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-/* ── MARQUEE ────────────────────────────────────────── */
 .marquee-strip {
     background: var(--smoke-white);
     padding: 0.6rem 0;
@@ -191,7 +178,7 @@ body {
 }
 
 .marquee-item {
-    font-family: 'Instrument Serif', serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: 1rem;
     letter-spacing: 3px;
     color: #fff;
@@ -215,7 +202,7 @@ body {
 }
 
 .section-title {
-    font-family: 'Instrument Serif', serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: clamp(2rem, 5vw, 3rem);
     line-height: 1.1;
     color: var(--ink-black);
@@ -341,9 +328,9 @@ section { padding: 5rem 0; }
 }
 
 .product-name {
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ink-black);
     margin-bottom: 0.5rem;
 }
@@ -358,8 +345,9 @@ section { padding: 5rem 0; }
 }
 
 .product-price {
-    font-family: 'Instrument Serif', serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: 1.2rem;
+    font-weight: 400;
     color: var(--ink-black);
 }
 
@@ -385,7 +373,7 @@ section { padding: 5rem 0; }
 
 /* ── BANNER CTA ─────────────────────────────────────── */
 #cta {
-    background-image: url('../img/index/samueles-graffiti-1036875.jpg');
+    background-image: url('../img/index/samueles-graffiti-1036875.webp');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -400,6 +388,7 @@ section { padding: 5rem 0; }
 }
 
 #cta .container { position: relative; z-index: 1; }
+#cta .section-title { color: var(--smoke-white); }
 
 /* ── FOOTER ─────────────────────────────────────────── */
 .site-footer {
@@ -412,7 +401,7 @@ section { padding: 5rem 0; }
 }
 
 .footer-brand-name {
-    font-family: 'Instrument Serif', serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: 1.5rem;
     letter-spacing: 2px;
     color: var(--smoke-white);
@@ -452,7 +441,11 @@ section { padding: 5rem 0; }
     transition: color 0.2s;
 }
 
-.footer-links a:hover { color: var(--smoke-white); }
+.footer-links a:hover { color: var(--accent); }
+
+.footer-link-item {
+    display: inline-block;
+}
 
 .footer-social {
     display: flex;
@@ -463,22 +456,22 @@ section { padding: 5rem 0; }
 .social-btn {
     width: 38px;
     height: 38px;
-    background: var(--smoke-white);
-    border: 1px solid var(--border);
+    background: var(--ink-black);
+    border: 1px solid var(--ink-black);
     border-radius: 2px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--muted);
+    color: var(--smoke-white);
     font-size: 1rem;
     text-decoration: none;
     transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .social-btn:hover {
-    background: var(--smoke-white);
-    border-color: var(--smoke-white);
-    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink-black);
 }
 
 .footer-bottom {
@@ -486,32 +479,6 @@ section { padding: 5rem 0; }
     border-top: 1px solid var(--border);
     font-size: 0.8rem;
     color: var(--muted);
-}
-
-/* ── BACK TO TOP ────────────────────────────────────── */
-#backTop {
-    position: fixed;
-    right: 1.5rem;
-    bottom: 1.5rem;
-    overflow: hidden;
-    width: 42px;
-    height: 42px;
-    background: var(--smoke-white);
-    color: #fff;
-    border: none;
-    border-radius: 2px;
-    font-size: 1.1rem;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 999;
-    transition: background 0.2s, transform 0.2s;
-}
-
-#backTop:hover {
-    background: #c41a10;
-    transform: translateY(-3px);
 }
 
 /* ── UTILITIES ──────────────────────────────────────── */

@@ -60,7 +60,17 @@ function eliminarItem(id) {
 }
 
 function vaciarCarrito() {
-    if (!confirm('¿Vaciar todo el carrito?')) return;
+    document.getElementById('confirmToast').classList.add('show');
+    document.getElementById('confirmBackdrop').classList.add('show');
+}
+
+function cerrarConfirmToast() {
+    document.getElementById('confirmToast').classList.remove('show');
+    document.getElementById('confirmBackdrop').classList.remove('show');
+}
+
+function confirmVaciar() {
+    cerrarConfirmToast();
     const data = new FormData();
     data.append('accion', 'vaciar');
     fetch(AJAX_URL, { method: 'POST', body: data })

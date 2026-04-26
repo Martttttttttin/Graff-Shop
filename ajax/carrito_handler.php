@@ -39,9 +39,10 @@ switch ($accion) {
         }
 
         echo json_encode([
-            'ok'    => true,
-            'msg'   => '¡Agregado al carrito!',
-            'total' => array_sum(array_column($_SESSION['carrito'], 'cantidad')),
+            'ok'       => true,
+            'msg'      => '¡Agregado al carrito!',
+            'items'    => array_values($_SESSION['carrito']),
+            'cantidad' => array_sum(array_column($_SESSION['carrito'], 'cantidad')),
         ]);
         break;
 
@@ -57,15 +58,25 @@ switch ($accion) {
                 $_SESSION['carrito'][$id]['cantidad'] = $cant;
             }
         }
-
-        echo json_encode(['ok' => true, 'carrito' => $_SESSION['carrito']]);
+        
+        $items = array_values($_SESSION['carrito']);
+        echo json_encode([
+            'ok' => true,
+            'carrito' => $items,
+            'cantidad' => array_sum(array_column($items, 'cantidad'))
+        ]);
         break;
 
     // ── ELIMINAR ─────────────────────────────────────────────
     case 'eliminar':
         $id = (int)($_POST['id'] ?? 0);
         unset($_SESSION['carrito'][$id]);
-        echo json_encode(['ok' => true, 'carrito' => $_SESSION['carrito']]);
+        $items = array_values($_SESSION['carrito']);
+        echo json_encode([
+            'ok' => true,
+            'carrito' => $items,
+            'cantidad' => array_sum(array_column($items, 'cantidad'))
+        ]);
         break;
 
     // ── VACIAR ───────────────────────────────────────────────

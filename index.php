@@ -13,10 +13,8 @@ $active_page = "inicio";
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <!-- Fontshare Satoshi -->
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
     <link href="assets/css/base.css" rel="stylesheet">
     <link href="assets/css/index.css" rel="stylesheet">
 
@@ -24,11 +22,7 @@ $active_page = "inicio";
 
 <body id="inicio">
 
-<!-- ═══════════════════════════════════════════════════════
-     HEADER
-════════════════════════════════════════════════════════ -->
 <?php include 'include/header.php'; ?>
-
 
 <!-- ═══════════════════════════════════════════════════════
      HERO
@@ -58,20 +52,6 @@ $active_page = "inicio";
                     <a href="#galeria" class="btn-hero-outline">
                         Galería
                     </a>
-                </div>
-                <div class="hero-stats">
-                    <div>
-                        <div class="stat-number">200+</div>
-                        <div class="stat-label">Productos</div>
-                    </div>
-                    <div>
-                        <div class="stat-number">500+</div>
-                        <div class="stat-label">Clientes</div>
-                    </div>
-                    <div>
-                        <div class="stat-number">10+</div>
-                        <div class="stat-label">Marcas</div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -147,6 +127,9 @@ $active_page = "inicio";
                             <p>Llevamos el arte a cualquier rincón del país.</p>
                         </div>
                     </div>
+                    <a href="pages/nosotros/about" class="btn-hero-outline">
+                    Leer más <i class="bi bi-arrow-right ms-1"></i>
+                </a>
                 </div>
             </div>
         </div>

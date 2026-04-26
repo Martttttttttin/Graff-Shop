@@ -4,19 +4,24 @@ let productoActivo = {};
 function abrirDetalle(prod) {
     productoActivo = prod;
 
-    document.getElementById('modalNombre').textContent     = prod.nombre;
-    document.getElementById('modalNombreBody').textContent = prod.nombre;
-    document.getElementById('modalCat').textContent        = prod.categoria;
-    document.getElementById('modalDesc').textContent       = prod.descripcion;
-    document.getElementById('modalPrecio').textContent     = 'S/ ' + parseFloat(prod.precio).toFixed(2);
-    document.getElementById('modalImg').src                = prod.imagen;
-    document.getElementById('modalImg').alt                = prod.nombre;
-    document.getElementById('modalQty').value              = 1;
+    document.getElementById('modalNombre').textContent = prod.nombre;
+    document.getElementById('modalPrecio').textContent = 'S/ ' + parseFloat(prod.precio).toFixed(2);
+    document.getElementById('modalImg').src            = prod.imagen;
+    document.getElementById('modalImg').alt            = prod.nombre;
+    document.getElementById('modalQty').value          = 1;
+
+    // Descripción por líneas
+    document.getElementById('modalDesc').innerHTML = prod.descripcion
+        ? prod.descripcion.split('. ')
+            .filter(l => l.trim())
+            .map(l => `<div>${l.trim().replace(/\.$/, '')}</div>`)
+            .join('')
+        : '';
 
     const stockEl = document.getElementById('modalStockWrap');
     let sc = 'in', sl = 'Disponible';
-    if (prod.stock <= 0)        { sc = 'out'; sl = 'Sin stock'; }
-    else if (prod.stock <= 10)  { sc = 'low'; sl = `Últimas ${prod.stock} unidades`; }
+    if (prod.stock <= 0)       { sc = 'out'; sl = 'Sin stock'; }
+    else if (prod.stock <= 10) { sc = 'low'; sl = `Últimas ${prod.stock} unidades`; }
     stockEl.innerHTML = `<span class="stock-badge ${sc}">${sl}</span>`;
 
     const btn = document.getElementById('modalBtnCart');
@@ -76,7 +81,8 @@ function agregarCarrito(btn, id, nombre, precio, imagen, cantidad = 1) {
                 btn.innerHTML = original;
             }, 1800);
             mostrarToast(`${nombre} agregado al carrito`);
-            actualizarBadge(res.total);
+            actualizarBadge(res.cantidad);
+            renderCartOffcanvas(res.items);
         });
 }
 
@@ -93,6 +99,81 @@ function actualizarBadge(total) {
     badge.textContent = total;
     badge.style.display = total > 0 ? 'flex' : 'none';
 }
+
+function renderCartOffcanvas(items) {
+    const container = document.getElementById('cartItemsContainer');
+    const footer = document.getElementById('cartFooter');
+    const emptyMsg = document.getElementById('cartEmptyMsg');
+    const totalEl = document.getElementById('cartTotal');
+    
+    if (!items || items.length === 0) {
+        if (emptyMsg) emptyMsg.style.display = 'block';
+        if (footer) footer.style.display = 'none';
+        container.querySelectorAll('.cart-item-row').forEach(r => r.remove());
+        return;
+    }
+    
+    if (emptyMsg) emptyMsg.style.display = 'none';
+    if (footer) footer.style.display = 'block';
+    
+    container.querySelectorAll('.cart-item-row').forEach(r => r.remove());
+    
+    let subtotal = 0;
+    items.forEach(item => {
+        subtotal += item.precio * item.cantidad;
+        const row = document.createElement('div');
+        row.className = 'cart-item-row d-flex gap-2 mb-3 pb-3 border-bottom';
+        row.style.borderColor = 'var(--border)';
+        row.innerHTML = `
+            <img src="${item.imagen}" alt="${item.nombre}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">
+            <div class="flex-grow-1">
+                <div style="font-family:'Satoshi'; font-size:.85rem; font-weight:500; color:var(--ink-black);">${item.nombre}</div>
+                <div style="font-family:'Satoshi'; font-size:.8rem; color:var(--muted);">Cant: ${item.cantidad}</div>
+                <div style="font-family:'Satoshi'; font-size:.85rem; font-weight:700; color:var(--ink-black);">S/ ${(item.precio * item.cantidad).toFixed(2)}</div>
+            </div>
+            <button class="btn btn-sm text-danger" onclick="eliminarDelCarrito(${item.id})"><i class="bi bi-trash"></i></button>
+        `;
+        container.appendChild(row);
+    });
+    
+    if (totalEl) totalEl.textContent = 'S/ ' + subtotal.toFixed(2);
+}
+
+function eliminarDelCarrito(id) {
+    const data = new FormData();
+    data.append('accion', 'eliminar');
+    data.append('id', id);
+    fetch(AJAX_URL, { method: 'POST', body: data })
+        .then(r => r.json())
+        .then(res => {
+            if (res.ok) {
+                actualizarBadge(res.cantidad);
+                renderCartOffcanvas(res.carrito);
+            }
+        });
+}
+
+// Ocultar botón flotante cuando el footer entra en vista
+const fBtn = document.querySelector('.floating-cart-btn');
+const fter = document.querySelector('.site-footer');
+if (fBtn && fter) {
+    window.addEventListener('scroll', () => {
+        const fterTop = fter.getBoundingClientRect().top;
+        fBtn.style.opacity = fterTop < window.innerHeight ? '0' : '1';
+        fBtn.style.pointerEvents = fterTop < window.innerHeight ? 'none' : 'auto';
+    });
+}
+
+// Cargar carrito al abrir offcanvas
+document.getElementById('cartOffcanvas')?.addEventListener('show.bs.offcanvas', () => {
+    fetch(AJAX_URL + '?accion=obtener')
+        .then(r => r.json())
+        .then(res => {
+            if (res.ok) {
+                renderCartOffcanvas(res.items);
+            }
+        });
+});
 
 document.getElementById('searchInput').addEventListener('input', function () {
     const q     = this.value.toLowerCase().trim();

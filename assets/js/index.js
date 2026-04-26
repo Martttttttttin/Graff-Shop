@@ -1,8 +1,14 @@
 // Mostrar / ocultar botón back-to-top
 const backTop = document.getElementById('backTop');
-window.addEventListener('scroll', () => {
-    backTop.style.display = window.scrollY > 400 ? 'flex' : 'none';
-});
+const footer = document.querySelector('.site-footer');
+if (backTop && footer) {
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            backTop.style.display = entry.isIntersecting ? 'flex' : 'none';
+        });
+    }, { threshold: 0.1 });
+    observer.observe(footer);
+}
 
 // Resaltar enlace activo en la navbar según scroll
 const sections = document.querySelectorAll('section[id], body[id]');

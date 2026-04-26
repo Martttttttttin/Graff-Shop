@@ -17,7 +17,7 @@ $link_href = $link_href ?? 'productos/productos.php';
                 <div class="product-footer">
                     <span class="product-price"><?php echo $p['precio_formato'] ?? 'S/ ' . number_format($p['precio'], 2); ?></span>
                     <?php if ($show_link): ?>
-                    <a href="<?php echo $link_href; ?>" class="btn-product">
+                    <a href="<?php echo $link_href; ?>" class="btn-hero-outline">
                         <?php echo $link_text; ?>
                     </a>
                     <?php endif; ?>

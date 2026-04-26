@@ -26,18 +26,20 @@ body {
     justify-content: space-between;
     padding: 1.5rem 3rem;
     background: transparent;
+    transition: transform 0.3s ease;
 }
 
-.header-logo {
-    font-family: 'Instrument Serif', serif;
-    font-size: 1.5rem;
-    color: var(--ink-black);
-    text-decoration: none;
-    transition: opacity 0.3s;
-}
+.site-header.hide { transform: translateY(-100%); }
 
-.header-logo:hover { opacity: 0.8; }
-.header-logo span { color: var(--ink-black); }
+.site-header .header-logo,
+.site-header .header-logo:link,
+.site-header .header-logo:visited,
+.site-header .header-logo span {
+    color: #ffffff !important;
+    background: none !important;
+    font-size: 1.8rem;
+    font-weight: 500;
+}
 
 .menu-toggle {
     display: flex;
@@ -46,8 +48,8 @@ body {
     background: none;
     border: none;
     cursor: pointer;
-    color: var(--ink-black);
-    font-family: 'Manrope', sans-serif;
+    color: #f0ede8;
+    font-family: 'Satoshi', sans-serif;
     font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 2px;
@@ -99,6 +101,17 @@ body {
     transform: rotate(90deg);
 }
 
+.menu-logo-overlay {
+    position: absolute;
+    top: 2rem;
+    left: 3rem;
+}
+
+.menu-logo-overlay img {
+    height: 150px;
+    width: auto;
+}
+
 .menu-nav {
     display: flex;
     flex-direction: column;
@@ -106,10 +119,12 @@ body {
 }
 
 .menu-link {
-    font-family: 'Instrument Serif', serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
     color: var(--ink-black);
     text-decoration: none;
+    text-transform: uppercase;
     opacity: 0.4;
     transition: opacity 0.3s, transform 0.3s, color 0.3s;
     position: relative;
@@ -140,25 +155,27 @@ body {
 }
 
 .menu-tagline {
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: 0.8rem;
     color: var(--muted);
     letter-spacing: 2px;
+}
+
+.menu-location {
+    position: absolute;
+    bottom: 2rem;
+    right: 3rem;
+    font-family: 'Satoshi', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-black);
+    letter-spacing: 3px;
 }
 
 @media (max-width: 768px) {
     .menu-close { top: 1.5rem; right: 1.5rem; }
     .menu-footer { left: 1.5rem; }
     .menu-logo-img { height: 35px; }
-}
-
-/* ── FUENTES ─────────────────────────────────────────── */
-@font-face {
-    font-family: 'Instrument Serif';
-    src: url('https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroG6dGEfEEC00.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -187,23 +204,6 @@ body {
     justify-content: space-between;
     padding: 1.5rem 3rem;
     background: transparent;
-}
-
-.header-logo {
-    font-family: 'Instrument Serif', serif;
-    font-size: 1.5rem;
-    color: var(--smoke-white);
-    text-decoration: none;
-    transition: opacity 0.3s;
-}
-
-.header-logo:hover {
-    opacity: 0.8;
-    color: var(--smoke-white);
-}
-
-.header-logo span {
-    color: var(--smoke-white);
 }
 
 .header-nav {
@@ -295,7 +295,7 @@ body {
 }
 
 .brand-name {
-    font-family: 'Instrument Serif', serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: 1.6rem;
     letter-spacing: 2px;
     color: var(--smoke-white);
@@ -404,7 +404,7 @@ section { padding: 6rem 0; }
 }
 
 .section-title {
-    font-family: 'Instrument Serif', serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: clamp(2.5rem, 5vw, 4rem);
     letter-spacing: 2px;
     color: var(--smoke-white);
@@ -465,6 +465,12 @@ section { padding: 6rem 0; }
     padding: 4rem 0 3rem;
 }
 
+.footer-brand-img {
+    height: 180px;
+    width: auto;
+    margin-left: -190px;
+}
+
 .footer-brand-logo {
     width: 50px;
     filter: drop-shadow(0 0 8px var(--smoke-white));
@@ -472,7 +478,7 @@ section { padding: 6rem 0; }
 }
 
 .footer-brand-name {
-    font-family: 'Instrument Serif', serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: 1.8rem;
     letter-spacing: 3px;
     color: var(--smoke-white);
@@ -548,18 +554,25 @@ section { padding: 6rem 0; }
     color: var(--muted);
 }
 
+.footer-cols-inner {
+    margin-left: 20px;
+}
+
+.footer-top > .container {
+    padding-left: 0 !important;
+}
+
 /* ── BACK TO TOP ────────────────────────────────────── */
 #backTop {
     position: fixed;
     bottom: 2rem;
     right: 2rem;
-    width: 42px;
-    height: 42px;
+    width: 50px;
+    height: 50px;
     background: var(--smoke-white);
-    color: #fff;
+    color: var(--ink-black);
     border: none;
-    border-radius: 2px;
-    font-size: 1.1rem;
+    border-radius: 50%;
     display: none;
     align-items: center;
     justify-content: center;
@@ -569,7 +582,7 @@ section { padding: 6rem 0; }
 }
 
 #backTop:hover {
-    background: #c41a10;
+    background: var(--accent);
     transform: translateY(-3px);
 }
 
@@ -582,10 +595,6 @@ section { padding: 6rem 0; }
 }
 
 /* Responsive */
-@media (max-width: 768px) {
-    .hero-stats { gap: 1.5rem; }
-}
-
 @media (max-width: 576px) {
     .about-img-grid { grid-template-columns: 1fr; }
 }

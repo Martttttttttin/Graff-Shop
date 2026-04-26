@@ -19,7 +19,8 @@ $active_page = "carrito";
     <link rel="shortcut icon" href="../../assets/img/index/muneco-de-vudu.webp">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <!-- Fontshare Satoshi -->
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/base.css">
     <link rel="stylesheet" href="../../assets/css/index.css">
     <link rel="stylesheet" href="../../assets/css/productos.css">
@@ -43,8 +44,7 @@ $active_page = "carrito";
                 <li class="breadcrumb-item" style="font-size:.8rem;">
                     <a href="../../index.php" style="color:var(--muted);">Inicio</a>
                 </li>
-                <li class="breadcrumb-item" style="font-size:.8rem; color:var(--muted);">/</li>
-                <li class="breadcrumb-item active" style="color:var(--spray-red); font-size:.8rem;">
+                <li class="breadcrumb-item active" style="color:var(--accent); font-size:.8rem;">
                     Carrito
                 </li>
             </ol>
@@ -62,7 +62,7 @@ $active_page = "carrito";
             <h3>Tu carrito está vacío</h3>
             <p style="margin-bottom:2rem;">Agrega productos para verlos aquí.</p>
             <a href="../productos/productos.php"
-                style="font-family:'Barlow Condensed';font-weight:700;font-size:1rem;letter-spacing:1.5px;text-transform:uppercase;background:var(--spray-red);color:#fff;padding:.7rem 2rem;border-radius:2px;text-decoration:none;">
+               class="btn-hero-primary mt-3 d-inline-block">
                 Ver productos
             </a>
         </div>
@@ -125,10 +125,7 @@ $active_page = "carrito";
                 </table>
 
                 <div class="mt-3 d-flex gap-2 flex-wrap">
-                    <a href="../productos/productos.php"
-                       style="font-family:'Barlow Condensed';font-weight:700;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:.45rem 1.1rem;border-radius:2px;text-decoration:none;transition:all .2s;"
-                       onmouseover="this.style.color='var(--tag-white)'"
-                       onmouseout="this.style.color='var(--muted)'">
+                    <a href="../productos/productos.php" class="btn-hero-primary">
                         <i class="bi bi-arrow-left me-1"></i> Seguir comprando
                     </a>
                 </div>
@@ -178,6 +175,16 @@ $active_page = "carrito";
 </section>
 
 <?php include '../../include/footer.php'; ?>
+
+<!-- Confirm Toast -->
+<div class="confirm-backdrop" id="confirmBackdrop" onclick="cerrarConfirmToast()"></div>
+<div class="confirm-toast" id="confirmToast">
+    <div class="confirm-msg">¿Quieres vaciar todo el carrito?</div>
+    <div class="confirm-btns">
+        <button class="confirm-yes" onclick="confirmVaciar()">Sí</button>
+        <button class="confirm-no" onclick="cerrarConfirmToast()">No</button>
+    </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../../assets/js/carrito.js"></script>
