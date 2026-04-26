@@ -55,6 +55,10 @@ $base_path = '../../';
             es una disposición, una forma de ver el mundo. Antes de tomar el aerosol,
             ya pasaste por algo. <strong>Crear sin pedir permiso.</strong>
         </p>
+        <div style="display: flex; justify-content: center; align-items: center; gap: 16rem; margin-top: 2rem; width: 100%;">
+            <img src="../../assets/img/about/2.webp" alt="About 2" style="width: 65%; height: 550px; object-fit: cover;">
+            <img src="../../assets/img/about/7.webp" alt="About 7" style="width: 40%; height: 550px; object-fit: cover;">
+        </div>
     </div>
 </section>
 
@@ -62,7 +66,7 @@ $base_path = '../../';
 <section style="padding: 6rem 0; background: var(--smoke-white);">
     <div class="container">
         <p style="font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); margin-bottom: 2rem;">
-            ( nuestra historia )
+        [ nuestro historia ]
         </p>
         <blockquote style="font-size: 1.5rem; font-style: italic; text-align: center; max-width: 700px; margin: 0 auto 3rem; color: var(--ink-black);">
             "Creada para los que ven una pared en blanco
@@ -81,22 +85,48 @@ $base_path = '../../';
                 Somos parte de la escena, y eso cambia todo.
             </p>
         </div>
+</div>
+</section>
+
+<!-- GALERÍA DE FOTOS -->
+<section style="padding: 4rem 2rem; background: var(--smoke-white);">
+    <p style="font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 2rem;">
+        Galería de fotos
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1400px; margin: 0 auto;">
+        <?php
+        $imgs = [
+            1 => 'Fuck Cops',
+            3 => 'Tagging',
+            4 => 'Vandalism',
+            5 => 'Mission At Night',
+            6 => 'Merch'
+        ];
+        foreach ($imgs as $num => $title):
+        ?>
+            <div style="position: relative; overflow: hidden; cursor: pointer;">
+                <img src="../../assets/img/about/<?php echo $num; ?>.webp" alt="<?php echo $title; ?>" style="width: 100%; height: 450px; object-fit: cover; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: flex-end; padding: 1rem; opacity: 0; transition: opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0'">
+                    <span style="color: #fff; font-weight: 700; font-size: 1.2rem;"><?php echo $title; ?></span>
+                </div>
+            </div>
+        <?php endforeach; ?>
     </div>
 </section>
 
 <!-- COMMUNITY CTA -->
 <section style="padding: 6rem 2rem; text-align: center; background: var(--smoke-white);">
     <p style="font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem;">
-        únete a la escena
+    [ únete a la escena ]
     </p>
-    <h2 style="font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 1rem; color: var(--ink-black);">
+    <h2 style="font-size: clamp(2rem, 5vw, 4rem); font-weight: 700; text-transform: uppercase; margin-bottom: 1rem; color: var(--ink-black);">
         Sigue el <span style="color: var(--accent);">movimiento</span>
     </h2>
     <p style="max-width: 480px; margin: 0 auto 2rem; color: var(--muted);">
         Nuevos productos, drops exclusivos y lo que está pasando
         en la escena urbana local.
     </p>
-    <a href="https://instagram.com" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-black); border: 1px solid var(--ink-black); padding: 0.75rem 1.5rem; text-decoration: none; transition: all 0.2s;">
+    <a href="https://instagram.com" target="_blank" class="btn-hero-primary">
         <i class="bi bi-instagram"></i> @estadomentalgraff
     </a>
 </section>
