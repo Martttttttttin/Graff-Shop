@@ -3,9 +3,9 @@
 html { scroll-behavior: smooth; }
 
 body {
-    background: var(--ink-black, #0a0a0a);
-    color: var(--tag-white, #f0ede8);
-    font-family: 'Barlow', sans-serif;
+    background: var(--smoke-white, #f0ede8);
+    color: var(--ink-black, var(--smoke-white));
+    font-family: 'Satoshi', sans-serif;
     overflow-x: hidden;
 }
 
@@ -13,10 +13,9 @@ img { display: block; max-width: 100%; }
 
 /* ── UTILS ────────────────────────────────────── */
 .label-bracket {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: .78rem;
-    font-weight: 400;
-    letter-spacing: 5px;
+    font-family: 'Satoshi', sans-serif;
+    font-weight: 700;
+    letter-spacing: 4px;
     text-transform: uppercase;
     color: rgba(240,237,232,0.4);
     text-align: center;
@@ -69,7 +68,7 @@ img { display: block; max-width: 100%; }
 }
 
 .about-hero-text h1 {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: clamp(4rem, 10vw, 9rem);
     letter-spacing: 4px;
     line-height: 0.9;
@@ -90,7 +89,7 @@ img { display: block; max-width: 100%; }
 }
 
 .about-hero-location span {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: .78rem;
     font-weight: 400;
     letter-spacing: 4px;
@@ -108,23 +107,23 @@ img { display: block; max-width: 100%; }
 /* ── SECTION: NOMBRE ──────────────────────────── */
 .section-name {
     padding: 8rem 0 6rem;
-    background: #0a0a0a;
+    background: var(--smoke-white);
 }
 
 .name-text {
-    font-family: 'Barlow', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: clamp(1rem, 1.5vw, 1.15rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.9;
-    color: rgba(240,237,232,0.65);
+    color: rgba(10,10,10,0.65);
     max-width: 640px;
     margin: 0 auto;
     text-align: center;
 }
 
 .name-text strong {
-    color: #f0ede8;
-    font-weight: 400;
+    color: var(--ink-black);
+    font-weight: 700;
 }
 
 /* ── SECTION: IMAGEN GRANDE CON OVERLAY ───────── */
@@ -153,7 +152,7 @@ img { display: block; max-width: 100%; }
 }
 
 .big-img-tagline {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: clamp(1.5rem, 4vw, 3rem);
     font-weight: 300;
     letter-spacing: 8px;
@@ -163,7 +162,7 @@ img { display: block; max-width: 100%; }
 }
 
 .big-img-main {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: clamp(3rem, 8vw, 7rem);
     letter-spacing: 6px;
     color: #f0ede8;
@@ -172,7 +171,7 @@ img { display: block; max-width: 100%; }
 }
 
 .big-img-sub {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: clamp(1rem, 2vw, 1.5rem);
     font-weight: 300;
     letter-spacing: 6px;
@@ -184,7 +183,7 @@ img { display: block; max-width: 100%; }
 /* ── STRIP SCROLL ─────────────────────────────── */
 .strip-scroll {
     padding: 5rem 0 4rem;
-    background: #0d0d0d;
+    background: var(--smoke-white);
     overflow: hidden;
 }
 
@@ -225,7 +224,7 @@ img { display: block; max-width: 100%; }
 .strip-label {
     text-align: center;
     margin-top: 2rem;
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: .75rem;
     letter-spacing: 4px;
     text-transform: uppercase;
@@ -235,16 +234,16 @@ img { display: block; max-width: 100%; }
 /* ── SECTION: STORY ───────────────────────────── */
 .section-story {
     padding: 8rem 0;
-    background: #0a0a0a;
+    background: var(--smoke-white);
 }
 
 .story-quote {
-    font-family: 'Barlow', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: clamp(1.3rem, 2.5vw, 2rem);
-    font-weight: 300;
+    font-weight: 400;
     font-style: italic;
     line-height: 1.55;
-    color: #f0ede8;
+    color: var(--ink-black);
     text-align: center;
     max-width: 780px;
     margin: 0 auto 4rem;
@@ -306,11 +305,11 @@ img { display: block; max-width: 100%; }
     flex-direction: column;
     justify-content: center;
     padding: 4rem;
-    background: #111;
+    background: rgba(0,0,0,0.03);
 }
 
 .split-eyebrow {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: .75rem;
     font-weight: 700;
     letter-spacing: 4px;
@@ -320,7 +319,7 @@ img { display: block; max-width: 100%; }
 }
 
 .split-title {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: clamp(2.5rem, 4vw, 4rem);
     letter-spacing: 2px;
     line-height: 1;
@@ -366,7 +365,7 @@ img { display: block; max-width: 100%; }
 }
 
 .full-img-content blockquote {
-    font-family: 'Barlow', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: clamp(1.2rem, 2.5vw, 2rem);
     font-weight: 300;
     font-style: italic;
@@ -381,7 +380,7 @@ img { display: block; max-width: 100%; }
 .full-img-content blockquote::before {
     content: '"';
     display: block;
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: 5rem;
     color: #f2dd6c;
     line-height: 0.6;
@@ -393,12 +392,12 @@ img { display: block; max-width: 100%; }
 .section-community {
     padding: 8rem 2rem;
     text-align: center;
-    background: #0a0a0a;
+    background: var(--smoke-white);
     border-top: 1px solid rgba(240,237,232,0.05);
 }
 
 .community-label {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: .75rem;
     letter-spacing: 5px;
     text-transform: uppercase;
@@ -407,7 +406,7 @@ img { display: block; max-width: 100%; }
 }
 
 .community-title {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: clamp(2.5rem, 6vw, 5rem);
     letter-spacing: 3px;
     color: #f0ede8;
@@ -430,7 +429,7 @@ img { display: block; max-width: 100%; }
     display: inline-flex;
     align-items: center;
     gap: .6rem;
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Satoshi', sans-serif;
     font-size: .9rem;
     font-weight: 700;
     letter-spacing: 2px;

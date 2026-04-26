@@ -127,9 +127,9 @@ $active_page = "inicio";
                             <p>Llevamos el arte a cualquier rincón del país.</p>
                         </div>
                     </div>
-                    <a href="pages/nosotros/about" class="btn-hero-outline">
-                    Leer más <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+<a href="pages/nosotros/about.php" class="btn-hero-outline">
+                        Leer más <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
                 </div>
             </div>
         </div>

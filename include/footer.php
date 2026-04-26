@@ -1,9 +1,15 @@
 <?php
-$script_dir = dirname($_SERVER['SCRIPT_NAME']);
-$depth = substr_count($script_dir, '/') - 1;
-$base_path = str_repeat('../', max(0, $depth));
-$assets_path = $base_path . 'assets/';
-$pages_path = $base_path . 'pages/';
+if (!isset($base_path)) {
+    $script_dir = dirname($_SERVER['SCRIPT_NAME']);
+    $depth = substr_count($script_dir, '/') - 1;
+    $base_path = str_repeat('../', max(0, $depth));
+}
+if (!isset($assets_path)) {
+    $assets_path = $base_path . 'assets/';
+}
+if (!isset($pages_path)) {
+    $pages_path = $base_path . 'pages/';
+}
 ?>
 <footer class="site-footer">
     <div class="footer-top">

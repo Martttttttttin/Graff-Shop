@@ -1,6 +1,8 @@
 <?php
 $page_title   = "Nosotros — Estado Mental Graff Shop";
-$current_page = "nosotros";
+$active_page = "nosotros";
+
+$base_path = '../../';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -8,246 +10,100 @@ $current_page = "nosotros";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $page_title; ?></title>
-    <link rel="shortcut icon" href="../../assets/img/index/estadolcon.webp">
+    <link rel="shortcut icon" href="../../assets/img/index/muneco-de-vudu.webp">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/base.css">
     <link rel="stylesheet" href="../../assets/css/index.css">
-    </head>
+</head>
 <body>
- 
+
 <?php include '../../include/header.php'; ?>
- 
- 
-<!-- ════════════════════════════════════
-     HERO
-════════════════════════════════════ -->
-<section class="about-hero">
-    <img src="../../assets/img/index/lgmedia04-graffiti-6907864.webp"
-         alt="Estado Mental Graff Shop">
-    <div class="about-hero-overlay"></div>
-    <div class="about-hero-text">
-        <h1>Estado<br><em>Mental</em></h1>
-        <div class="about-hero-location">
-            <span>Arte Urbano</span>
-            <span class="dot"></span>
-            <span>Lima, Perú</span>
-            <span class="dot"></span>
-            <span>Cultura Callejera</span>
-        </div>
-    </div>
-</section>
- 
- 
-<!-- ════════════════════════════════════
-     NUESTRO NOMBRE
-════════════════════════════════════ -->
-<section class="section-name">
-    <div class="container">
-        <div class="reveal">
-            <p class="label-bracket">[&nbsp;&nbsp;&nbsp;nuestro nombre&nbsp;&nbsp;&nbsp;]</p>
-            <div class="divider-thin mb-5"></div>
-            <p class="name-text">
-                Le pusimos <strong>Estado Mental</strong> porque el graffiti no es solo una técnica —
-                es una disposición, una forma de ver el mundo. Antes de tomar el aerosol,
-                ya pasaste por algo. Una idea que no te deja dormir,
-                una pared que llevas semanas observando, ese momento exacto en que
-                dejas de pensar y simplemente <strong>actúas</strong>.
-                <br><br>
-                No importa si eres principiante o llevas años en la calle.
-                El estado mental es el mismo: <strong>crear sin pedir permiso</strong>.
-            </p>
-        </div>
-    </div>
-</section>
- 
- 
-<!-- ════════════════════════════════════
-     IMAGEN GRANDE CON TEXTO SUPERPUESTO
-════════════════════════════════════ -->
-<section class="section-big-img">
-    <img src="../../assets/img/index/samueles-graffiti-1036875.webp"
-         alt="Arte urbano Lima">
-    <div class="big-img-overlay">
-        <p class="big-img-tagline">Una expresión moderna</p>
-        <p class="big-img-main">De la calle</p>
-        <p class="big-img-sub">Lima, Perú</p>
-    </div>
-</section>
- 
- 
-<!-- ════════════════════════════════════
-     STRIP SCROLL DE IMÁGENES
-════════════════════════════════════ -->
-<section class="strip-scroll">
-    <div class="strip-track" id="stripTrack">
-        <?php
-        $strip_imgs = [
-            ['src' => '../../assets/img/index/Adek.webp',                          'alt' => 'Adek graffiti'],
-            ['src' => '../../assets/img/index/hreisho-graph-2655248.webp',         'alt' => 'Graffiti urbano'],
-            ['src' => '../../assets/img/index/engin_akyurt-graffiti-3045445.webp', 'alt' => 'Arte callejero'],
-            ['src' => '../../assets/img/index/jirikraus-graffiti-4902309.webp',    'alt' => 'Mural'],
-            ['src' => '../../assets/img/index/epartocle-graffiti-4209876.webp',    'alt' => 'Graffiti'],
-            ['src' => '../../assets/img/index/escarabay-amsterdam-2356536.webp',   'alt' => 'Amsterdam graffiti'],
-            ['src' => '../../assets/img/index/3333.webp',                          'alt' => 'Arte urbano'],
-            ['src' => '../../assets/img/index/chrisboardoo-los-angeles-4906300.webp', 'alt' => 'Los Angeles'],
-        ];
-        foreach ($strip_imgs as $img): ?>
-            <div class="strip-item">
-                <img src="<?php echo $img['src']; ?>"
-                     alt="<?php echo $img['alt']; ?>"
-                     loading="lazy">
+
+<!-- HERO -->
+<section style="position: relative; min-height: 80vh; display: flex; align-items: center; background: var(--ink-black);">
+    <div class="container-fluid px-5">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div style="display: flex; align-items: center; gap: 2rem; margin-left: -2rem; padding-top: 22rem;">
+                    <img src="../../assets/img/index/estado2.webp" alt="Estado" style="height: 180px; margin-top: -2rem;">
+                    <img src="../../assets/img/index/logo2.webp" alt="Logo" style="height: 160px;">
+                    <img src="../../assets/img/index/EM-Blanco.webp" alt="EM" style="height: 160px;">
+                </div>
             </div>
-        <?php endforeach; ?>
-    </div>
-    <p class="strip-label">arrastra para explorar</p>
-</section>
- 
- 
-<!-- ════════════════════════════════════
-     NUESTRA HISTORIA
-════════════════════════════════════ -->
-<section class="section-story">
-    <div class="container">
-        <div class="reveal">
-            <p class="label-bracket mb-4">(&nbsp;&nbsp;&nbsp;nuestra historia&nbsp;&nbsp;&nbsp;)</p>
-            <blockquote class="story-quote">
-                Creada para los que ven una pared en blanco
-                y piensan <strong>"ahí hay algo"</strong> —
-                no los que buscan permiso para hacerlo.
-            </blockquote>
+            <div class="col-lg-4" style="padding-top: 10rem; margin-left: -16rem;">
+<p style="font-family: 'Satoshi'; font-size: 2.4rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;">
+                    Our brand as a form of expression
+                </p>
+                <p style="font-family: 'Satoshi'; font-size: 1.1rem; line-height: 1.8; color: var(--smoke-white); text-align: justify; max-width: 900px;">
+                    El globo representa la escena global — el graffiti no tiene fronteras, no respeta idiomas ni ciudades ni muros. El EM es la firma de la marca, el tag que lo identifica todo: dos letras que concentran lo que somos. Y el lettering es la prueba visual de que Estado Mental existe como fuerza dentro de la cultura, no como observador de ella. Juntos forman lo que ves cuando ves la marca: una identidad construida desde adentro, con el mismo lenguaje que usamos en la calle.
+                </p>
+            </div>
         </div>
-        <div class="story-body reveal">
-            <p>
+    </div>
+</section>
+
+<!-- NUESTRO NOMBRE -->
+<section style="padding: 6rem 0; background: var(--smoke-white);">
+    <div class="container">
+        <p style="font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 2rem;">
+            [ nuestro nombre ]
+        </p>
+        <p style="max-width: 640px; margin: 0 auto; text-align: center; font-size: 1.1rem; line-height: 1.9; color: var(--ink-black);">
+            Le pusimos <strong>Estado Mental</strong> porque el graffiti no es solo una técnica —
+            es una disposición, una forma de ver el mundo. Antes de tomar el aerosol,
+            ya pasaste por algo. <strong>Crear sin pedir permiso.</strong>
+        </p>
+    </div>
+</section>
+
+<!-- NUESTRA HISTORIA -->
+<section style="padding: 6rem 0; background: var(--smoke-white);">
+    <div class="container">
+        <p style="font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); margin-bottom: 2rem;">
+            ( nuestra historia )
+        </p>
+        <blockquote style="font-size: 1.5rem; font-style: italic; text-align: center; max-width: 700px; margin: 0 auto 3rem; color: var(--ink-black);">
+            "Creada para los que ven una pared en blanco
+            y piensan <strong>'ahí hay algo'</strong> —
+            no los que buscan permiso."
+        </blockquote>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 800px; margin: 0 auto;">
+            <p style="font-size: 1rem; line-height: 1.8; color: var(--ink-black);">
                 Estado Mental Graff Shop nació de la frustración de no encontrar
                 un espacio que realmente entendiera la escena local. Las tiendas
                 que existían vendían materiales, pero no hablaban el mismo idioma.
-                No entendían qué mueve a alguien a salir a las 3am a pintar.
             </p>
-            <p>
+            <p style="font-size: 1rem; line-height: 1.8; color: var(--ink-black);">
                 Armamos la tienda desde adentro del movimiento. Cada producto que
-                vendemos es algo que nosotros mismos usaríamos. Cada marca que
-                elegimos tiene algo que decir. No somos intermediarios —
-                somos parte de la escena, y eso cambia todo.
+                vendemos es algo que nosotros mismos usaríamos. 
+                Somos parte de la escena, y eso cambia todo.
             </p>
         </div>
     </div>
 </section>
- 
- 
-<!-- ════════════════════════════════════
-     SPLIT: IMAGEN + TEXTO (1)
-════════════════════════════════════ -->
-<div class="section-split reveal">
-    <div class="split-img">
-        <img src="../../assets/img/index/estado.webp" alt="Estado Mental">
-    </div>
-    <div class="split-text">
-        <p class="split-eyebrow">// Lo que ofrecemos</p>
-        <h2 class="split-title">Materiales<br>que hablan</h2>
-        <p class="split-desc">
-            Aerosoles, caps, markers y todo lo que necesitas para
-            plasmar tu visión. Trabajamos solo con marcas que
-            conocemos y en las que confiamos. Sin relleno, sin ruido.
-        </p>
-    </div>
-</div>
- 
- 
-<!-- ════════════════════════════════════
-     FULLWIDTH IMG + QUOTE
-════════════════════════════════════ -->
-<section class="section-full-img">
-    <img src="../../assets/img/index/epartocle-graffiti-4209876.webp"
-         alt="Graffiti quote">
-    <div class="full-img-content">
-        <blockquote>
-            El arte urbano no necesita galería. La ciudad entera es el lienzo.
-        </blockquote>
-    </div>
-</section>
- 
- 
-<!-- ════════════════════════════════════
-     SPLIT: TEXTO + IMAGEN (2) — invertido
-════════════════════════════════════ -->
-<div class="section-split reveal">
-    <div class="split-text">
-        <p class="split-eyebrow">// Comunidad real</p>
-        <h2 class="split-title">No somos<br>solo una tienda</h2>
-        <p class="split-desc">
-            Somos el punto de encuentro. Acá se juntan principiantes
-            que dan su primer tag y veteranos con años de paredes.
-            Todos con el mismo estado mental.
-        </p>
-    </div>
-    <div class="split-img">
-        <img src="../../assets/img/index/jirikraus-graffiti-4902309.webp"
-             alt="Comunidad graffiti">
-    </div>
-</div>
- 
-<!-- ════════════════════════════════════
-     COMMUNITY CTA
-════════════════════════════════════ -->
-<section class="section-community reveal">
-    <p class="community-label">únete a la escena</p>
-    <h2 class="community-title">Sigue el<br><span>movimiento</span></h2>
-    <p class="community-sub">
-        Nuevos productos, drops exclusivos y lo que está pasando
-        en la escena urbana local. Todo en Instagram.
+
+<!-- COMMUNITY CTA -->
+<section style="padding: 6rem 2rem; text-align: center; background: var(--smoke-white);">
+    <p style="font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem;">
+        únete a la escena
     </p>
-    <a href="https://instagram.com" target="_blank" class="btn-community">
+    <h2 style="font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 1rem; color: var(--ink-black);">
+        Sigue el <span style="color: var(--accent);">movimiento</span>
+    </h2>
+    <p style="max-width: 480px; margin: 0 auto 2rem; color: var(--muted);">
+        Nuevos productos, drops exclusivos y lo que está pasando
+        en la escena urbana local.
+    </p>
+    <a href="https://instagram.com" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-black); border: 1px solid var(--ink-black); padding: 0.75rem 1.5rem; text-decoration: none; transition: all 0.2s;">
         <i class="bi bi-instagram"></i> @estadomentalgraff
     </a>
 </section>
- 
- 
+
 <?php include '../../include/footer.php'; ?>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<script>
-// ── Scroll reveal ─────────────────────────────────────
-const reveals = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-        if (e.isIntersecting) {
-            e.target.classList.add('visible');
-            observer.unobserve(e.target);
-        }
-    });
-}, { threshold: 0.12 });
-reveals.forEach(r => observer.observe(r));
- 
-// ── Drag to scroll strip ──────────────────────────────
-const track = document.getElementById('stripTrack');
-let isDown = false, startX, scrollLeft;
- 
-track.addEventListener('mousedown', e => {
-    isDown = true;
-    startX = e.pageX - track.offsetLeft;
-    scrollLeft = track.scrollLeft;
-    track.style.userSelect = 'none';
-});
-track.addEventListener('mouseleave', () => { isDown = false; });
-track.addEventListener('mouseup',    () => { isDown = false; });
-track.addEventListener('mousemove',  e => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - track.offsetLeft;
-    track.scrollLeft = scrollLeft - (x - startX) * 1.4;
-});
- 
-// Touch support
-track.addEventListener('touchstart', e => {
-    startX = e.touches[0].pageX - track.offsetLeft;
-    scrollLeft = track.scrollLeft;
-});
-track.addEventListener('touchmove', e => {
-    const x = e.touches[0].pageX - track.offsetLeft;
-    track.scrollLeft = scrollLeft - (x - startX) * 1.4;
-});
-</script>
- 
 </body>
 </html>
