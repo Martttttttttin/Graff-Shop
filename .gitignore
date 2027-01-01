@@ -1,5 +1,6 @@
 .env
 .env.*
 *.pem
+*.sql
 despliegue.zip
 db/config_local.php
