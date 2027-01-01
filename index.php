@@ -1,4 +1,5 @@
 <?php
+require_once 'include/helpers.php';
 $page_title = "Estado Mental Graff Shop";
 $active_page = "inicio";
 ?>
@@ -13,10 +14,10 @@ $active_page = "inicio";
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <!-- Fontshare Satoshi -->
-    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-    <link href="assets/css/base.css" rel="stylesheet">
-    <link href="assets/css/index.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <!-- Fontshare Clash Display -->
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+    <link href="assets/css/estilos.css" rel="stylesheet">
 
 </head>
 
@@ -35,19 +36,19 @@ $active_page = "inicio";
     <div class="container">
         <div class="row">
             <div class="col-lg-7 hero-content">
-                <p class="hero-eyebrow">// Arte Urbano · Cultura Callejera</p>
+                <p class="hero-eyebrow">// Spray · Caps · Cultura de calle</p>
                 <h1 class="hero-title">
-                    Estado<br>
-                    <em>Mental</em><br>
-                    Graff Shop
+                    Lo que<br>
+                    se mueve<br>
+                    no se borra
                 </h1>
                 <p class="hero-sub">
-                    Tu espacio para el graffiti auténtico. Herramientas, aerosoles y cultura
-                    urbana para artistas que no piden permiso.
+                    Aerosoles, caps y herramientas profesionales para llevar tu arte
+                    a cualquier muro. Equipo real para salir a pintar.
                 </p>
                 <div class="d-flex flex-wrap gap-3">
                     <a href="pages/productos/productos.php" class="btn-hero-primary">
-                        Ver Productos <i class="bi bi-arrow-right ms-1"></i>
+                        Ver Productos <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right preview-icon"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
                     <a href="#galeria" class="btn-hero-outline">
                         Galería
@@ -56,6 +57,11 @@ $active_page = "inicio";
             </div>
         </div>
     </div>
+
+    <a href="#about" class="hero-scroll-hint">
+        <span>DESCUBRE</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </a>
 </section>
 
 
@@ -80,18 +86,19 @@ $active_page = "inicio";
 ════════════════════════════════════════════════════════ -->
 <section id="about">
     <div class="container">
-        <div class="row align-items-start g-4">
+        <div class="row about-row align-items-start g-4">
 
             <!-- Imágenes -->
-            <div class="col-lg-5">
+            <div class="col-lg-5 about-images-col">
                 <div class="about-img-grid">
-                    <img src="assets/img/index/Adek.webp" alt="Adek Graffiti">
-                    <img src="assets/img/index/3333.webp">
+                    <img src="assets/img/index/somos/Adek.webp" alt="Adek Graffiti">
+                    <img src="assets/img/index/somos/3333.webp">
                 </div>
             </div>
 
             <!-- Texto -->
-            <div class="col-lg-7">
+            <div class="col-lg-7 about-text-col">
+                <div class="about-copy">
                 <p class="section-label">// Quiénes Somos</p>
                 <h2 class="section-title">Más que una tienda,<br>un movimiento</h2>
                 <div class="divider-red"></div>
@@ -127,8 +134,11 @@ $active_page = "inicio";
                             <p>Llevamos el arte a cualquier rincón del país.</p>
                         </div>
                     </div>
-<a href="pages/nosotros/about.php" class="btn-hero-outline">
-                        Leer más <i class="bi bi-arrow-right ms-1"></i>
+                </div>
+                </div>
+                <div class="about-cta">
+                    <a href="pages/nosotros/about.php" class="btn-ui">
+                        Leer más <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right preview-icon"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
                 </div>
             </div>
@@ -155,19 +165,20 @@ $active_page = "inicio";
             </div>
         </div>
 
-        <div class="gallery-grid">
-            <?php
-            $gallery_images = [
-                ['src' => 'assets/img/index/lgmedia04-graffiti-6907864.webp', 'alt' => 'Graffiti urbano', 'author' => 'lgmedia'],
-                ['src' => 'assets/img/index/escarabay-amsterdam-2356536.webp', 'alt' => 'Amsterdam Street Art', 'author' => 'escarabay'],
-                ['src' => 'assets/img/index/chrisboardoo-los-angeles-4906300.webp', 'alt' => 'Los Angeles Graffiti', 'author' => 'chrisboardoo'],
-                ['src' => 'assets/img/index/engin_akyurt-graffiti-3045445.webp', 'alt' => 'Graffiti abstracto', 'author' => 'engin_akyurt'],
-                ['src' => 'assets/img/index/epartocle-graffiti-4209876.webp',  'alt' => 'Arte urbano', 'author' => 'epartocle'],
-                ['src' => 'assets/img/index/jirikraus-graffiti-4902309.webp', 'alt' => 'Mural colorido', 'author' => 'jirikraus'],
-            ];
-            foreach ($gallery_images as $img):
-            ?>
-                <div class="gallery-item">
+        <?php
+        $gallery_images = [
+            ['src' => 'assets/img/index/inspiracion/lgmedia04-graffiti-6907864.webp', 'alt' => 'Graffiti urbano', 'author' => 'lgmedia'],
+            ['src' => 'assets/img/index/inspiracion/escarabay-amsterdam-2356536.webp', 'alt' => 'Amsterdam Street Art', 'author' => 'escarabay'],
+            ['src' => 'assets/img/index/inspiracion/chrisboardoo-los-angeles-4906300.webp', 'alt' => 'Los Angeles Graffiti', 'author' => 'chrisboardoo'],
+            ['src' => 'assets/img/index/inspiracion/engin_akyurt-graffiti-3045445.webp', 'alt' => 'Graffiti abstracto', 'author' => 'engin_akyurt'],
+            ['src' => 'assets/img/index/inspiracion/epartocle-graffiti-4209876.webp',  'alt' => 'Arte urbano', 'author' => 'epartocle'],
+            ['src' => 'assets/img/index/inspiracion/jirikraus-graffiti-4902309.webp', 'alt' => 'Mural colorido', 'author' => 'jirikraus'],
+        ];
+        ?>
+
+        <div class="gallery-grid desktop-grid">
+            <?php foreach ($gallery_images as $img): ?>
+                <div class="gallery-item" data-lightbox-item>
                     <img src="<?php echo $img['src']; ?>" alt="<?php echo $img['alt']; ?>">
                     <div class="gallery-overlay">
                         <div class="gallery-info">
@@ -178,6 +189,23 @@ $active_page = "inicio";
                 </div>
             <?php endforeach; ?>
         </div>
+
+        <?php
+        $carrusel_slides = [];
+        foreach ($gallery_images as $img) {
+            $carrusel_slides[] = '
+                <div class="gallery-item" data-lightbox-item>
+                    <img src="' . $img['src'] . '" alt="' . $img['alt'] . '">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <span class="gallery-title">' . $img['alt'] . '</span>
+                            <span class="gallery-author">@' . $img['author'] . '</span>
+                        </div>
+                    </div>
+                </div>';
+        }
+        renderCarruselMovil('galeriaCarousel', $carrusel_slides);
+        ?>
     </div>
 </section>
 
@@ -193,24 +221,47 @@ $active_page = "inicio";
                 <h2 class="section-title">Productos<br>Destacados</h2>
             </div>
             <div class="col-lg-5 text-lg-end">
-                <a href="pages/productos/productos.php" class="btn-hero-outline">
-                    Ver todo el catálogo <i class="bi bi-arrow-right ms-1"></i>
+                <a href="pages/productos/productos.php" class="btn-ui">
+                    Ver todo el catálogo <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right preview-icon"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </a>
             </div>
         </div>
 
         <?php
-        $productos = [
-            ['imagen' => 'assets/img/productos/1m.jpg', 'cat' => 'Aerosoles', 'nombre' => 'Montana Black 400ml', 'precio' => 25.00],
-            ['imagen' => 'assets/img/productos/2m.jpg', 'cat' => 'Caps',      'nombre' => 'Pack Caps Variados',   'precio' => 18.00],
-            ['imagen' => 'assets/img/productos/3m.jpg', 'cat' => 'Markers',   'nombre' => 'Marker Uni Posca',      'precio' => 35.00],
-            ['imagen' => 'assets/img/productos/6m.jpg', 'cat' => 'Aerosoles', 'nombre' => 'Spray Molotow 600ml',  'precio' => 32.00],
-            ['imagen' => 'assets/img/productos/7m.jpg', 'cat' => 'Bocetos',   'nombre' => 'Sketchbook A4 Pro',    'precio' => 22.00],
-            ['imagen' => 'assets/img/productos/8m.png', 'cat' => 'Accesorios','nombre' => 'Guantes Nitrilo x10',  'precio' => 12.00],
-        ];
+        $productos = obtenerProductos(0, '', 6);
+        foreach ($productos as &$p) {
+            $p['imagen'] = preg_replace('#^(\.\./)+#', '', $p['imagen']);
+        }
+        unset($p);
+
         $cols = 'row-cols-1 row-cols-sm-2 row-cols-lg-3';
         $link_href = 'pages/productos/productos.php';
-        include 'include/partials/productos-grid.php';
+        $link_text = 'Ver producto';
+        $modo = 'destacados';
+        ?>
+        <div class="desktop-grid">
+            <?php include 'pages/productos/card-producto.php'; ?>
+        </div>
+
+        <?php
+        $carrusel_slides = [];
+        foreach ($productos as $p) {
+            $carrusel_slides[] = '
+                <div class="product-card h-100">
+                    <div class="product-img-wrap">
+                        <img src="' . htmlspecialchars($p['imagen']) . '" alt="' . htmlspecialchars($p['nombre']) . '" loading="lazy">
+                    </div>
+                    <div class="product-body">
+                        <p class="product-category">' . htmlspecialchars($p['categoria'] ?? '') . '</p>
+                        <p class="product-name">' . htmlspecialchars($p['nombre']) . '</p>
+                        <div class="product-footer">
+                            <span class="product-price">S/ ' . number_format((float)$p['precio'], 2) . '</span>
+                            <a href="pages/productos/detalle.php?id=' . (int)$p['id'] . '" class="btn-ui">Ver producto</a>
+                        </div>
+                    </div>
+                </div>';
+        }
+        renderCarruselMovil('destacadosCarousel', $carrusel_slides);
         ?>
     </div>
 </section>
@@ -238,19 +289,6 @@ $active_page = "inicio";
      FOOTER
 ════════════════════════════════════════════════════════ -->
 <?php include 'include/footer.php'; ?>
-
-<script>
-const AJAX_URL = 'ajax/carrito_handler.php';
-function actualizarBadge(total) {
-    const badge = document.getElementById('cartBadge');
-    if (!badge) return;
-    badge.textContent = total;
-    badge.style.display = total > 0 ? 'flex' : 'none';
-}
-fetch(AJAX_URL + '?accion=obtener')
-    .then(r => r.json())
-    .then(res => { if (res.ok) actualizarBadge(res.cantidad); });
-</script>
 
 </body>
 </html>

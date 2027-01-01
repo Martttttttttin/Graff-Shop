@@ -1,0 +1,5 @@
+.env
+.env.*
+*.pem
+despliegue.zip
+db/config_local.php

@@ -1,10 +1,23 @@
 <?php
-$script_dir = dirname($_SERVER['SCRIPT_NAME']);
-$depth = substr_count($script_dir, '/') - 1;
-$base_path = str_repeat('../', max(0, $depth));
+$app_root     = realpath(__DIR__ . '/..');
+$doc_root     = realpath($_SERVER['DOCUMENT_ROOT']);
+$rel          = ($app_root && $doc_root) ? trim(substr($app_root, strlen($doc_root)), '/\\') : '';
+$base_depth   = $rel === '' ? 0 : count(explode(DIRECTORY_SEPARATOR, $rel));
+$script_dir   = trim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
+$script_depth = $script_dir === '' ? 0 : count(preg_split('#[\\\\/]+#', $script_dir));
+$base_path    = str_repeat('../', max(0, $script_depth - $base_depth));
 $assets_path = $base_path . 'assets/';
 $pages_path = $base_path . 'pages/';
 ?>
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-img-container">
+        <img src="<?php echo $assets_path; ?>img/index/menu/logo.webp" alt="" class="loading-img" id="loadingEstado">
+        <img src="<?php echo $assets_path; ?>img/index/menu/logo.webp" alt="" class="loading-img" id="loadingLogo">
+        <img src="<?php echo $assets_path; ?>img/index/menu/EM-Negro.webp" alt="" class="loading-img" id="loadingEmNegro">
+    </div>
+</div>
+
 <header class="site-header">
     <a class="header-logo" href="<?php echo $base_path; ?>index.php">
         Estado <span>Mental</span>
@@ -19,11 +32,11 @@ $pages_path = $base_path . 'pages/';
 <!-- Full Screen Menu -->
 <div class="menu-overlay" id="menuOverlay">
     <div class="menu-logo-overlay">
-        <img src="<?php echo $assets_path; ?>img/index/EM-Negro.webp" alt="Estado Mental">
+        <img src="<?php echo $assets_path; ?>img/index/menu/EM-Negro.webp" alt="Estado Mental">
     </div>
     
     <button class="menu-close" onclick="toggleMenu()">
-        <i class="bi bi-x-lg"></i>
+        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
     </button>
     
     <nav class="menu-nav">
@@ -34,26 +47,10 @@ $pages_path = $base_path . 'pages/';
     </nav>
     
     <div class="menu-footer">
-        <img src="<?php echo $assets_path; ?>img/index/logo.webp" alt="Estado Mental" class="menu-logo-img">
+        <img src="<?php echo $assets_path; ?>img/index/menu/logo.webp" alt="Estado Mental" class="menu-logo-img">
         <p class="menu-tagline">Arte Urbano · Cultura Callejera</p>
     </div>
     <p class="menu-location">LIMA, PERÚ</p>
 </div>
 
-<script>
-function toggleMenu() {
-    document.getElementById('menuOverlay').classList.toggle('open');
-    document.body.style.overflow = document.getElementById('menuOverlay').classList.contains('open') ? 'hidden' : '';
-}
-
-(function() {
-    const header = document.querySelector('.site-header');
-    window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 50) {
-            header.classList.add('hide');
-        } else {
-            header.classList.remove('hide');
-        }
-    });
-})();
-</script>
+<script src="<?php echo $assets_path; ?>js/main.js" defer></script>
